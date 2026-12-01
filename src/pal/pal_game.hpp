@@ -31,6 +31,11 @@ inline void *active_save_slot()
     return pointer_looks_valid(slot) ? slot : nullptr;
 }
 
+// Loads a sprite sheet into a plain ycCutterAnimComponent, releasing the one it had. The component is left with no sequence and its palette texture may
+// have been replaced, so the caller rebinds any palette component and plays a sequence the sheet has before the next frame. False when the game functions
+// are unresolved; the sheet must exist, since a missing one takes the game down.
+bool cutter_anim_load(void *component, const char *sheet);
+
 // Shop-purchase callback: runs the AP collect logic for the bought slot and returns the itemType the game stores (a dummy where the platform redirects to
 // suppress the vanilla grant, else the original).
 using ShopBuyFn = int (*)(int loc_idx, int item_type);

@@ -22,13 +22,17 @@ namespace mth
     return descriptor != nullptr ? *reinterpret_cast<std::uint64_t *>(static_cast<char *>(descriptor) + 0x28) : 0;
 }
 
-// The same hash reached from a component through its entity ref (+0xa8 -> +0x40 -> the object above).
-// Caller null-checks `self`; every hop after it is checked here.
-[[nodiscard]] inline std::uint64_t component_name_key(void *self)
+// The spawn point a component hangs off, through its entity ref (+0xa8 -> +0x40). Caller null-checks `self`; null when a hop is.
+[[nodiscard]] inline void *component_spawn_point(void *self)
 {
     void *entity = *reinterpret_cast<void **>(static_cast<char *>(self) + layout::kKeyBlockEntityRefOff);
-    void *obj = entity != nullptr ? *reinterpret_cast<void **>(static_cast<char *>(entity) + 0x40) : nullptr;
-    return object_name_key(obj);
+    return entity != nullptr ? *reinterpret_cast<void **>(static_cast<char *>(entity) + layout::kEntitySpawnPointOff) : nullptr;
+}
+
+// The name hash of a component's spawn point.
+[[nodiscard]] inline std::uint64_t component_name_key(void *self)
+{
+    return object_name_key(component_spawn_point(self));
 }
 
 } // namespace mth

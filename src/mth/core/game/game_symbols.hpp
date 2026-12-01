@@ -22,7 +22,16 @@ inline constexpr const char *s_r_items = "_ZN12_GLOBAL__N_18s_rItemsE";
 
 // The screen id is polled from the native GetCurrentGameState/GetRoomIndex accessors on the "WorldUpdateEnd" mod hook.
 
-inline constexpr const char *pickup_init = "_ZN6Pickup4InitEiib"; // Pickup::Init(int itemType, int locIdx, bool)
+// ycPaletteComponent::Init(ycPaletteTexture*): rebinds a palette component after its anim was given another sheet. Not in MinaModAPI.
+inline constexpr const char *palette_component_init = "_ZN18ycPaletteComponent4InitEP16ycPaletteTexture";
+// The sheet load for a plain ycCutterAnimComponent, which the mod API's GameAnimInit refuses. Linux inlines it at each caller, so it is assembled there
+// from the cache AddRef/ReleaseRef and the component Init; Windows keeps it as one function, found by signature.
+inline constexpr const char *cutter_cache_add_ref = "_ZN17ycCutterAnimCache6AddRefE11ycStringRef";
+inline constexpr const char *cutter_cache_release_ref = "_ZN17ycCutterAnimCache10ReleaseRefEP12ycCutterAnim";
+inline constexpr const char *cutter_component_init = "_ZN21ycCutterAnimComponent4InitEP12ycCutterAnimP16ycPaletteTexture";
+inline constexpr const char *cutter_component_init_path = "_ZN21ycCutterAnimComponent4InitE11ycStringRefP16ycPaletteTexture";
+inline constexpr const char *shop_item_refresh = "_ZN8ShopItem7RefreshEv"; // ShopItem::Refresh()
+inline constexpr const char *pickup_init = "_ZN6Pickup4InitEiib";          // Pickup::Init(int itemType, int locIdx, bool)
 
 // ShopMenu::ItemPresent(): shop-buy grant funnel; calls Items::OnPickup directly (no Pickup entity).
 // Menu stashes locIdx at ShopMenu+0x218 and itemType at +0x21c before this fires.

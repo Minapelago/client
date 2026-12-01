@@ -36,6 +36,14 @@
   {
    "name": "_ZN10AnimEffect4InitE11ycStringRefS0_P16ycPaletteTexture",
    "kind": "Code"
+  },
+  {
+   "name": "_ZN18ycPaletteComponent4InitEP16ycPaletteTexture",
+   "kind": "Code"
+  },
+  {
+   "name": "_ZN21ycCutterAnimComponent4InitE11ycStringRefP16ycPaletteTexture",
+   "kind": "Code"
   }
  ],
  "windows": {
@@ -69,6 +77,12 @@
   },
   "_ZN10AnimEffect4InitE11ycStringRefS0_P16ycPaletteTexture": {
    "rva": 4912720
+  },
+  "_ZN18ycPaletteComponent4InitEP16ycPaletteTexture": {
+   "rva": 1157088
+  },
+  "_ZN21ycCutterAnimComponent4InitE11ycStringRefP16ycPaletteTexture": {
+   "rva": 621520
   }
  },
  "linux": {
@@ -80,6 +94,9 @@
   },
   "_ZN10AnimEffect4InitE11ycStringRefS0_P16ycPaletteTexture": {
    "rva": 7893392
+  },
+  "_ZN18ycPaletteComponent4InitEP16ycPaletteTexture": {
+   "rva": 3093280
   }
  }
 }

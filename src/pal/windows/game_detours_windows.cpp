@@ -1,5 +1,6 @@
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <utility>
 
 #include "mth/core/game/game_symbols.hpp"
@@ -185,6 +186,21 @@ void set_level_cap_provider(LevelCapFn cap, LevelUpMenuFn after_update)
         return;
     }
     logf(LogLevel::Info, "levelcap: Windows hook installed (LevelUpMenu::Update=0x%llx)", static_cast<unsigned long long>(g_lc_addr_update));
+}
+
+bool cutter_anim_load(void *component, const char *sheet)
+{
+    struct StrRef // ycStringRef, passed by pointer
+    {
+        const char *str;
+        std::size_t len;
+    };
+    static const auto init = reinterpret_cast<void (*)(void *, const StrRef *, void *)>(resolve_game_symbol(mth::sym::cutter_component_init_path));
+    if (component == nullptr || sheet == nullptr || init == nullptr)
+        return false;
+    const StrRef path{sheet, std::strlen(sheet)};
+    init(component, &path, nullptr);
+    return true;
 }
 
 } // namespace pal

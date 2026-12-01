@@ -144,6 +144,10 @@ bool set_item_collected(int index, bool collected, void *collection, void *slot)
 bool text_color_available();
 bool set_text_color(void *text_component, std::uint32_t rgba);
 
+// True once the game has loaded `path`, a file under a mod's data/ folder or any game file. Blocks until the load ends, and keeps the file referenced,
+// so call it once per path. A missing file returns false; the game asserts only when a loader such as GameAnimInit is given one.
+bool data_file_available(const char *path);
+
 // DebugDraw, called from a World update hook on the game thread (never the render callback). Layers are "World" (world units, +y up), "Hud",
 // "WorldPersist" and "EngineHUD"; debug_draw() returns null when unavailable. Text draws nothing until debug_draw_load_font() has loaded the mod's own
 // data/debugdraw.font.yc; it blocks until the load finishes. Text extends right and up from pos. The rect is an outline drawn without depth test. rgba
@@ -270,6 +274,10 @@ void set_entity_local_transform(void *entity, const Transform &transform);
 
 // The GameAnim entries do nothing on a non-anim. Play needs a sheet already set: ycCutterAnimComponent::Play reads through it unchecked (Linux 0x1f93ea).
 void game_anim_play(void *anim, const char *seq, std::int32_t loops, float speed, bool force);
+// Reloads the anim with another sheet. A missing file asserts in the game, and the owner's ycPaletteComponent keeps a pointer to the old palette.
+bool game_anim_init(void *anim, const char *sheet);
+void *game_anim_palette(void *anim); // ycPaletteTexture*, null when unavailable
+void game_anim_set_palette_file(void *anim, const char *palette);
 // Empty with no sequence set, which the API entry would dereference as null (Linux 0x552dd7, Windows RVA 0x2cf6a2).
 std::string_view game_anim_seq_name(void *anim);
 std::uint32_t game_anim_num_seq_frames(void *anim); // 0 with no sequence

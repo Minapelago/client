@@ -1,5 +1,6 @@
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <utility>
 
 #include "mth/core/game/game_symbols.hpp"
@@ -147,6 +148,35 @@ void set_level_cap_provider(LevelCapFn cap, LevelUpMenuFn after_update)
     }
     logf(LogLevel::Info, "levelcap: hooks installed (update=0x%llx maxlevel=0x%llx)", static_cast<unsigned long long>(g_addr_lvlup_update),
          static_cast<unsigned long long>(g_addr_max_level));
+}
+
+bool cutter_anim_load(void *component, const char *sheet)
+{
+    constexpr std::ptrdiff_t kCutterComponentSheetOff = 0x40; // ycCutterAnimComponent -> ycCutterAnim*
+    constexpr std::ptrdiff_t kCutterAnimRefCountOff = 0x4;    // int
+    struct StrRef                                             // ycStringRef, passed by pointer
+    {
+        const char *str;
+        std::size_t len;
+    };
+    static const auto add_ref = reinterpret_cast<void *(*)(const StrRef *)>(resolve_game_symbol(mth::sym::cutter_cache_add_ref));
+    static const auto release_ref = reinterpret_cast<void (*)(void *)>(resolve_game_symbol(mth::sym::cutter_cache_release_ref));
+    static const auto init = reinterpret_cast<void (*)(void *, void *, void *)>(resolve_game_symbol(mth::sym::cutter_component_init));
+    if (component == nullptr || sheet == nullptr || add_ref == nullptr || release_ref == nullptr || init == nullptr)
+        return false;
+    const StrRef path{sheet, std::strlen(sheet)};
+    void *anim = add_ref(&path);
+    if (anim == nullptr)
+        return false;
+    // Init takes its own reference, so the one from AddRef is handed back first.
+    if (anim == at<void *>(component, kCutterComponentSheetOff))
+        release_ref(anim);
+    else
+    {
+        --at<int>(anim, kCutterAnimRefCountOff);
+        init(component, anim, nullptr);
+    }
+    return true;
 }
 
 } // namespace pal

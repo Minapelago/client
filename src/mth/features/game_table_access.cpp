@@ -62,6 +62,20 @@ int storage_kind(int item_type)
     return *reinterpret_cast<const int *>(item_row(item_type) + layout::kItemKindOff);
 }
 
+std::optional<ItemRow> sprite_row(int item_type)
+{
+    if (item_type < 0 || item_type >= layout::kItemTypeCount || g_s_r_items == 0)
+        return std::nullopt;
+    const auto row = item_row(item_type);
+    const auto str = [row](std::ptrdiff_t off)
+    {
+        const char *s = *reinterpret_cast<const char *const *>(row + off);
+        return s != nullptr && *s != '\0' ? s : nullptr;
+    };
+    return ItemRow{*reinterpret_cast<const int *>(row + layout::kItemKindOff), str(layout::kItemAtlasOff), str(layout::kItemAnimOff),
+                   str(layout::kItemSpritePaletteOff)};
+}
+
 int native_location_kind(int loc_idx)
 {
     return storage_kind(location_item_type(loc_idx)); // storage_kind(-1) is -1

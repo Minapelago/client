@@ -10,6 +10,7 @@
 #include "mth/core/ap/ap_state.hpp"
 #include "mth/core/game/game_layout.hpp"
 #include "mth/features/game_table_access.hpp"
+#include "mth/features/item_visuals.hpp"
 #include "mth/features/name_key.hpp"
 #include "pal/pal_game.hpp"
 #include "pal/pal_log.hpp"
@@ -182,6 +183,7 @@ void unlock_chest(void *base)
 // Native ChestConstruct callback. The ctx hands back the real Chest*, so no per-platform subobject fixup is needed.
 void on_chest_construct(void *chest)
 {
+    mth::item_visuals::apply_chest(chest);
     void *weak = mod::weak_ptr_create(chest);
     if (weak == nullptr)
         return;
