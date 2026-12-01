@@ -131,6 +131,17 @@ add_custom_command(
     DEPENDS "${minamodapi_SOURCE_DIR}/examples/data/debugdraw.font.yc"
     VERBATIM
     COMMENT "Staging mods/apclient/data/debugdraw.font.yc")
+# Sprite sheets and palettes for AP items. The PNGs beside them are the source art and are not staged.
+set(_mthap_sprites "")
+foreach(_file apItem.anb.yc apItemProgression.anb.yc bonestoneTrap.pal.yc)
+    add_custom_command(
+        OUTPUT "${_mthap_dropin}/data/ap/${_file}"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_SOURCE_DIR}/packaging/sprites/${_file}" "${_mthap_dropin}/data/ap/${_file}"
+        DEPENDS "${CMAKE_SOURCE_DIR}/packaging/sprites/${_file}"
+        VERBATIM
+        COMMENT "Staging mods/apclient/data/ap/${_file}")
+    list(APPEND _mthap_sprites "${_mthap_dropin}/data/ap/${_file}")
+endforeach()
 
 # mod.pdb ships beside mod.dll so the crash handler's SymFromAddr resolves frames. MSVC-like frontends only; the MinGW build emits DWARF.
 set(_mthap_pdb "")
@@ -150,4 +161,4 @@ mthap_stage_notices("${_mthap_dropin}" _mthap_notices)
 
 add_custom_target(mthap_dropin ALL
     DEPENDS "${_mthap_dropin}/${_mthap_mod_name}" "${_mthap_dropin}/mod.yc" "${_mthap_dropin}/LICENSE" "${_mthap_dropin}/data/debugdraw.font.yc"
-    ${_mthap_pdb} ${_mthap_notices})
+    ${_mthap_sprites} ${_mthap_pdb} ${_mthap_notices})

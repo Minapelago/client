@@ -1,0 +1,1188 @@
+[YCD Version: 1]
+ycPaletteFormat
+{
+	m_width: 255,
+	m_paletteWidth: 85,
+	m_colors: [ ( Reserve: 255 ) 
+		ycColor
+		{
+			r: 255,
+			g: 255,
+			b: 255,
+		}, ycColor
+		{
+			a: 255,
+		}, ycColor
+		{
+			r: 13,
+			g: 32,
+			b: 48,
+			a: 255,
+		}, ycColor
+		{
+			g: 23,
+			b: 125,
+			a: 255,
+		}, ycColor
+		{
+			r: 33,
+			g: 22,
+			b: 64,
+			a: 255,
+		}, ycColor
+		{
+			r: 135,
+			g: 22,
+			b: 70,
+			a: 255,
+		}, ycColor
+		{
+			r: 79,
+			g: 21,
+			b: 7,
+			a: 255,
+		}, ycColor
+		{
+			r: 35,
+			g: 23,
+			b: 18,
+			a: 255,
+		}, ycColor
+		{
+			r: 55,
+			g: 109,
+			b: 3,
+			a: 255,
+		}, ycColor
+		{
+			r: 23,
+			g: 40,
+			b: 8,
+			a: 255,
+		}, ycColor
+		{
+			r: 21,
+			g: 21,
+			b: 21,
+			a: 255,
+		}, ycColor
+		{
+			r: 65,
+			g: 93,
+			b: 102,
+			a: 255,
+		}, ycColor
+		{
+			r: 2,
+			g: 74,
+			b: 202,
+			a: 255,
+		}, ycColor
+		{
+			r: 90,
+			g: 25,
+			b: 145,
+			a: 255,
+		}, ycColor
+		{
+			r: 207,
+			g: 60,
+			b: 113,
+			a: 255,
+		}, ycColor
+		{
+			r: 92,
+			g: 60,
+			b: 13,
+			a: 255,
+		}, ycColor
+		{
+			r: 173,
+			g: 78,
+			b: 26,
+			a: 255,
+		}, ycColor
+		{
+			r: 106,
+			g: 180,
+			b: 23,
+			a: 255,
+		}, ycColor
+		{
+			g: 78,
+			a: 255,
+		}, ycColor
+		{
+			r: 52,
+			g: 52,
+			b: 52,
+			a: 255,
+		}, ycColor
+		{
+			r: 113,
+			g: 166,
+			b: 161,
+			a: 255,
+		}, ycColor
+		{
+			r: 24,
+			g: 128,
+			b: 248,
+			a: 255,
+		}, ycColor
+		{
+			r: 152,
+			g: 120,
+			b: 160,
+			a: 255,
+		}, ycColor
+		{
+			r: 255,
+			g: 130,
+			b: 206,
+			a: 255,
+		}, ycColor
+		{
+			r: 174,
+			g: 108,
+			b: 55,
+			a: 255,
+		}, ycColor
+		{
+			r: 248,
+			g: 120,
+			b: 8,
+			a: 255,
+		}, ycColor
+		{
+			r: 140,
+			g: 214,
+			b: 18,
+			a: 255,
+		}, ycColor
+		{
+			r: 19,
+			g: 157,
+			b: 8,
+			a: 255,
+		}, ycColor
+		{
+			r: 123,
+			g: 123,
+			b: 123,
+			a: 255,
+		}, ycColor
+		{
+			r: 189,
+			g: 255,
+			b: 202,
+			a: 255,
+		}, ycColor
+		{
+			r: 91,
+			g: 168,
+			b: 255,
+			a: 255,
+		}, ycColor
+		{
+			r: 166,
+			g: 117,
+			b: 254,
+			a: 255,
+		}, ycColor
+		{
+			r: 130,
+			g: 60,
+			b: 61,
+			a: 255,
+		}, ycColor
+		{
+			r: 197,
+			g: 151,
+			b: 130,
+			a: 255,
+		}, ycColor
+		{
+			r: 255,
+			g: 231,
+			b: 55,
+			a: 255,
+		}, ycColor
+		{
+			r: 190,
+			g: 235,
+			b: 113,
+			a: 255,
+		}, ycColor
+		{
+			r: 88,
+			g: 211,
+			b: 50,
+			a: 255,
+		}, ycColor
+		{
+			r: 168,
+			g: 168,
+			b: 168,
+			a: 255,
+		}, ycColor
+		{
+			r: 37,
+			g: 226,
+			b: 205,
+			a: 255,
+		}, ycColor
+		{
+			r: 152,
+			g: 220,
+			b: 255,
+			a: 255,
+		}, ycColor
+		{
+			r: 226,
+			g: 201,
+			b: 255,
+			a: 255,
+		}, ycColor
+		{
+			r: 218,
+			g: 101,
+			b: 94,
+			a: 255,
+		}, ycColor
+		{
+			r: 245,
+			g: 183,
+			b: 132,
+			a: 255,
+		}, ycColor
+		{
+			r: 248,
+			g: 176,
+			b: 48,
+			a: 255,
+		}, ycColor
+		{
+			r: 248,
+			g: 248,
+			b: 136,
+			a: 255,
+		}, ycColor
+		{
+			r: 16,
+			g: 168,
+			b: 64,
+			a: 255,
+		}, ycColor
+		{
+			r: 215,
+			g: 215,
+			b: 215,
+			a: 255,
+		}, ycColor
+		{
+			r: 10,
+			g: 152,
+			b: 172,
+			a: 255,
+		}, ycColor
+		{
+			r: 155,
+			g: 160,
+			b: 239,
+			a: 255,
+		}, ycColor
+		{
+			r: 254,
+			g: 201,
+			b: 237,
+			a: 255,
+		}, ycColor
+		{
+			r: 225,
+			g: 130,
+			b: 137,
+			a: 255,
+		}, ycColor
+		{
+			r: 226,
+			g: 215,
+			b: 181,
+			a: 255,
+		}, ycColor
+		{
+			a: 255,
+		}, ycColor
+		{
+			r: 182,
+			g: 193,
+			b: 33,
+			a: 255,
+		}, ycColor
+		{
+			g: 96,
+			b: 75,
+			a: 255,
+		}, ycColor
+		{
+			r: 255,
+			g: 255,
+			b: 255,
+			a: 255,
+		}, ycColor
+		{
+			r: 98,
+			g: 100,
+			b: 220,
+			a: 255,
+		}, ycColor
+		{
+			r: 213,
+			g: 156,
+			b: 252,
+			a: 255,
+		}, ycColor
+		{
+			r: 248,
+			g: 8,
+			b: 40,
+			a: 255,
+		}, ycColor
+		{
+			r: 255,
+			g: 233,
+			b: 197,
+			a: 255,
+		}, ycColor
+		{
+			r: 147,
+			g: 151,
+			b: 23,
+			a: 255,
+		}, ycColor
+		{
+			r: 21,
+			g: 125,
+			b: 98,
+			a: 255,
+		}, ycColor
+		{
+			r: 61,
+			g: 52,
+			b: 165,
+			a: 255,
+		}, ycColor
+		{
+			r: 204,
+			g: 105,
+			b: 228,
+			a: 255,
+		}, ycColor
+		{
+			r: 128,
+			g: 40,
+			b: 158,
+			a: 255,
+		}, ycColor
+		{
+			r: 209,
+			g: 45,
+			b: 42,
+			a: 255,
+		}, ycColor
+		{
+			r: 97,
+			g: 93,
+			b: 11,
+			a: 255,
+		}, ycColor
+		{
+			r: 99,
+			g: 90,
+			b: 78,
+			a: 255,
+		}, ycColor
+		{
+			r: 153,
+			g: 127,
+			b: 98,
+			a: 255,
+		}, ycColor
+		{
+			r: 189,
+			g: 181,
+			b: 165,
+			a: 255,
+		}, ycColor
+		{
+			r: 21,
+			g: 125,
+			b: 98,
+			a: 255,
+		}, ycColor
+		{
+			r: 109,
+			g: 148,
+			b: 142,
+			a: 255,
+		}, ycColor
+		{
+			r: 3,
+			g: 59,
+			b: 121,
+			a: 255,
+		}, ycColor
+		{
+			r: 65,
+			g: 112,
+			b: 97,
+			a: 255,
+		}, ycColor
+		{
+			r: 40,
+			g: 48,
+			b: 61,
+			a: 255,
+		}, ycColor
+		{
+			r: 108,
+			g: 130,
+			b: 118,
+			a: 255,
+		}, ycColor
+		{
+			r: 23,
+			g: 62,
+			b: 80,
+			a: 255,
+		}, ycColor
+		{
+			r: 29,
+			g: 80,
+			b: 87,
+			a: 255,
+		}, ycColor
+		{
+			r: 39,
+			g: 97,
+			b: 106,
+			a: 255,
+		}, ycColor
+		{
+			r: 52,
+			g: 122,
+			b: 139,
+			a: 255,
+		}, ycColor
+		{
+			r: 140,
+			g: 68,
+			b: 62,
+			a: 255,
+		}, ycColor
+		{
+			r: 156,
+			g: 119,
+			b: 55,
+			a: 255,
+		}, ycColor
+		{
+			r: 195,
+			g: 203,
+			b: 151,
+			a: 255,
+		}, ycColor
+		{
+			r: 64,
+			g: 41,
+			b: 8,
+			a: 255,
+		}, ycColor
+		{
+			r: 106,
+			g: 55,
+			b: 30,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		}, ycColor
+		{
+			g: 255,
+			a: 255,
+		} ],
+	m_globalIndexData: [ ( Reserve: 255 ) , 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 1, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , ,  ],
+};
