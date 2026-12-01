@@ -35,14 +35,7 @@ to exercise them directly. That makes the test lane Linux-only: it does not buil
 | Entry point  | `MinaMod_Init(MinaModAPI*)`               | `MinaMod_Init(MinaModAPI*)`                             |
 | Hook backend | Frida-Gum                                 | MinHook                                                 |
 
-Both files (`mod.so`/`mod.dll` and `mod.yc`) belong in a per-mod folder under the game's mods
-directory, which lives in its save dir (the SDL pref path). On Linux that is
-`~/.local/share/Yacht Club Games/Mina the Hollower/mods/apclient/`. On Windows it is
-`%APPDATA%\Yacht Club Games\Mina the Hollower\mods\apclient\`. Both `-mod` and `-mod-allow-code`
-are needed on the modding beta branch: `-mod` turns the loader on, `-mod-allow-code` lets it load
-a mod's compiled library. Each is matched as a whole argument, case-insensitively, with a leading
-`-` or `--` stripped. Without `-mod` the loader returns before doing anything, so no `mod.log` is
-written at all; with it, the loader writes `mod.log` in that save dir every run.
+The binary (`mod.so`/`mod.dll`), `mod.yc` and the `data/` folder (the debug font and the AP item sprites; without the sprites the mod draws vanilla ones) belong in a per-mod folder under the game's mods directory, which lives in its save dir (the SDL pref path). On Linux that is `~/.local/share/Yacht Club Games/Mina the Hollower/mods/apclient/`. On Windows it is `%APPDATA%\Yacht Club Games\Mina the Hollower\mods\apclient\`. Both `-mod` and `-mod-allow-code` are needed on the modding beta branch: `-mod` turns the loader on, `-mod-allow-code` lets it load a mod's compiled library. Each is matched as a whole argument, case-insensitively, with a leading `-` or `--` stripped. Without `-mod` the loader returns before doing anything, so no `mod.log` is written at all; with it, the loader writes `mod.log` in that save dir every run.
 
 ## Resolving game functions
 
@@ -96,6 +89,7 @@ flowchart TB
   game's own item-grant path, in a window where spawning is safe.
 - **Persistence**: checked locations and granted items are persisted per `(seed, slot)` so
   reconnects and reloads don't double-send or double-grant.
+- **Scouts**: on connect the coordinator scouts every unchecked location. The reply fills `ScoutStore`, which the item visuals (`src/mth/features/item_visuals.cpp`) and the shop box text read to show what the server placed at a location.
 - The network stack (apclientpp / wswrap / websocketpp with OpenSSL) lives in `src/mth/net/` and
   implements the `IApLink` interface from core. The tests use an in-memory fake of it, and the real link is also tested over a loopback websocket (`tests/unit/ap_link_net_test.cpp`, `tests/mocks/scripted_ap_server.hpp`).
 
@@ -131,7 +125,7 @@ src/mth/core/rules/    enforcement policy: gates, burrow boundary, progression (
                        goal and kear completion, traps, lock registry
 src/mth/core/console/  dev command parser, command queue, log ring, login prefs
 src/mth/app/           composition root: App, HookManager, startup gate probes
-src/mth/features/      per-feature game hooks (pickups, bosses, locks, player tracking, item grants, save takeover);
+src/mth/features/      per-feature game hooks (pickups, bosses, locks, item visuals, player tracking, item grants, save takeover);
                        game_table_access.* reads and patches s_rItems / s_rItemCollection
 src/mth/features/scene_gates/  intro chest, sewer cat and ticket machine gates plus the shared scene_walk
 src/mth/features/menus/        pawn shop, shop menu, title gate and status menu caps

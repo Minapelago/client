@@ -18,8 +18,8 @@ You need Mina the Hollower on Steam, switched to the modding beta, plus the mod 
    ```
 
 3. **Drop in the mod files.** Copy the release's `apclient/` folder into the game's `mods` directory, which lives under its **save** directory, not the install folder (make folders, specifically `mods` along the way, if the do not already exist):
-   - **Linux**: `~/.local/share/Yacht Club Games/Mina the Hollower/mods/apclient/`(contains `mod.so` and `mod.yc`)
-   - **Windows**: `%APPDATA%\Yacht Club Games\Mina the Hollower\mods\apclient\`(contains `mod.dll` and `mod.yc`)
+   - **Linux**: `~/.local/share/Yacht Club Games/Mina the Hollower/mods/apclient/`(contains `mod.so`, `mod.yc` and `data/`)
+   - **Windows**: `%APPDATA%\Yacht Club Games\Mina the Hollower\mods\apclient\`(contains `mod.dll`, `mod.yc` and `data/`)
 
 4. **Launch and connect.** Start the game through Steam. When the mod loads, a login window appears. Enter your server, slot, and password, then connect. Toggle the window any time with **F2**. The **F1** dev console offers the same via `connect <server> <slot> [pw]`.
 

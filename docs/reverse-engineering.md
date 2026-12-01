@@ -27,12 +27,7 @@ working detour. If `GetGameRevision()` returns 0 at startup, the native hooks ar
 inert on that build. Any grant or collection redirect built on them then silently
 does nothing.
 
-A named hook cannot replace a detour where the mod has to run *after* the
-original, or call the target itself: the hook contexts hand back no callable
-original. `FixedUpdate` is such a case. The client detours it and uses the hook
-name only as an address anchor, because a hook name's 64-bit hash is compiled
-into its dispatch site, which pins the enclosing function without a carved
-signature (see `src/mth/core/game/native_sym_names.hpp`).
+A named hook cannot replace a detour where the mod has to run *after* the original, or call the target itself: the hook contexts hand back no callable original. `FixedUpdate` is such a case, and `ShopItem::Refresh` is another: the item visuals detour it to redraw the box icon after the original, alongside the named `ShopItemRefresh` hook. The client detours such a function and uses the hook name only as an address anchor, because a hook name's 64-bit hash is compiled into its dispatch site, which pins the enclosing function without a carved signature (see `src/mth/core/game/native_sym_names.hpp`).
 
 ### Signature and symbol detours
 

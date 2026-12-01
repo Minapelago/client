@@ -38,9 +38,9 @@ Download a release archive for your platform, or build it yourself (see [CONTRIB
 Copy the `apclient/` folder into the game's `mods` directory (create it if it doesn't exist). It lives in the game's **save** directory (the SDL preferences path), not the Steam install directory.
 
 - **Linux**: `~/.local/share/Yacht Club Games/Mina the Hollower/mods/apclient/`
-  (`mod.so` + `mod.yc`)
+  (`mod.so` + `mod.yc` + `data/`)
 - **Windows**: `%APPDATA%\Yacht Club Games\Mina the Hollower\mods\apclient\`
-  (`mod.dll` + `mod.yc`)
+  (`mod.dll` + `mod.yc` + `data/`)
 
 Launch through Steam. When the mod loads, the login window appears. If it does not, see [Troubleshooting](#troubleshooting).
 
@@ -72,6 +72,19 @@ Chests, Trinket Boxes, Kears, Legovitch's Arms, the Trinket Bazaar, Panino's Tri
 ### Items
 
 Abilities (Burrow, Carry, Swim, Climb, Spring, Bounce, Train), progressive Weapon upgrades, Trinkets, Trinket Bags, Health / Spark / Magic (Sidearm) / Vial / Underlab upgrades, Kear Locks (one lock per item), Bone-Up stat caps, Bonestone and Bones (various quantities), and Magic / Health / Plasma / Vial refills.
+
+### Item visuals
+
+Pickups, shop boxes and chests show the item placed there. An item for another game shows the Archipelago logo, with an arrow on it when the item is progression.
+
+A chest's colour tells you what kind of item is inside:
+
+- Pink: progression.
+- Blue: useful.
+- Red: a trap.
+- The vanilla violet: filler.
+
+This game's own traps look like a Bonestone with a black band, and their chest has the filler colour.
 
 ### Goals
 
