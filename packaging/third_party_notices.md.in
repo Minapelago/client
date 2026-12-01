@@ -6,6 +6,9 @@ copied verbatim from the revision this build used. The exception is debugdraw-fo
 which covers data/debugdraw.font.yc, an atlas made from the Inconsolata typeface,
 under the SIL Open Font License 1.1.
 
+The item sprites data/ap/apItem.anb.yc and data/ap/apItemProgression.anb.yc are made
+by, and used by permission of, `IcyPenguin_` on Discord.
+
 Several of these libraries vendor further components of their own. Those are not
 copied here; they are covered by, and traceable from, the upstream project whose
 directory you find them under.

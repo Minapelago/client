@@ -1,0 +1,145 @@
+[YCD Version: 1]
+ycCutter2AnimDef
+{
+	m_paletteName: "palettes/global.pal.yc",
+	m_usePointSampler: true,
+	m_props: [ ( Reserve: 2 )
+		ycCutter2PropRect
+		{
+			m_nameHash: 1157633171,
+			centerX: 0.5,
+			centerY: 8.5,
+			extentW: 7.5,
+			extentH: 8.5,
+			angle: -0,
+		},
+		ycCutter2PropRect
+		{
+			m_nameHash: 1309445768,
+			centerX: 0.5,
+			centerY: 7,
+			extentW: 7.5,
+			extentH: 7,
+			angle: -0,
+		} ],
+	m_sequences: [ ( Reserve: 5 )
+		ycCutter2Sequence
+		{
+			m_nameHash: 1511665218,
+			m_name: "idle",
+			m_frames: [ ( Reserve: 1 )
+				ycCutter2SequenceFrame
+				{
+					m_delay: 0.0666666999,
+				} ],
+			m_props: [ ( Reserve: 1 )
+				ycCutter2PropRect
+				{
+					m_nameHash: 1585793827,
+					centerY: 7.5,
+					extentW: 6,
+					extentH: 7.5,
+					angle: -0,
+				} ],
+		}, ycCutter2Sequence
+		{
+			m_nameHash: 2100304063,
+			m_name: "spawn",
+			m_frames: [ ( Reserve: 1 )
+				ycCutter2SequenceFrame
+				{
+					m_delay: 0.0666666999,
+				} ],
+			m_props: [ ( Reserve: 1 )
+				ycCutter2PropRect
+				{
+					m_nameHash: 1585793827,
+					centerY: 7.5,
+					extentW: 6,
+					extentH: 7.5,
+					angle: -0,
+				} ],
+		}, ycCutter2Sequence
+		{
+			m_nameHash: 799314479,
+			m_name: "shine",
+			m_frames: [ ( Reserve: 1 )
+				ycCutter2SequenceFrame
+				{
+					m_delay: 0.0666666999,
+				} ],
+			m_props: [ ( Reserve: 1 )
+				ycCutter2PropRect
+				{
+					m_nameHash: 1585793827,
+					centerY: 7.5,
+					extentW: 6,
+					extentH: 7.5,
+					angle: -0,
+				} ],
+		}, ycCutter2Sequence
+		{
+			m_nameHash: 1144813591,
+			m_name: "buried",
+			m_frames: [ ( Reserve: 1 )
+				ycCutter2SequenceFrame
+				{
+					m_delay: 0.0666666999,
+				} ],
+			m_props: [ ( Reserve: 1 )
+				ycCutter2PropRect
+				{
+					m_nameHash: 1585793827,
+					centerY: 7.5,
+					extentW: 6,
+					extentH: 7.5,
+					angle: -0,
+				} ],
+		}, ycCutter2Sequence
+		{
+			m_nameHash: 2987311060,
+			m_name: "shineBuried",
+			m_frames: [ ( Reserve: 1 )
+				ycCutter2SequenceFrame
+				{
+					m_delay: 0.0666666999,
+				} ],
+			m_props: [ ( Reserve: 1 )
+				ycCutter2PropRect
+				{
+					m_nameHash: 1585793827,
+					centerY: 7.5,
+					extentW: 6,
+					extentH: 7.5,
+					angle: -0,
+				} ],
+		} ],
+	m_frames: [ ( Reserve: 1 )
+		ycCutter2Frame
+		{
+			m_textureShadowIdx: -1,
+			m_centerY: -8,
+			m_width: 16,
+			m_height: 16,
+			m_quads: [ ( Reserve: 1 )
+				ycCutter2FrameQuad
+				{
+					m_width: 16,
+					m_height: 16,
+					m_posX: -8,
+					m_posY: -16,
+				} ],
+		} ],
+	m_textures: [ ( Reserve: 1 )
+		ycCutter2Texture
+		{
+			m_width: 16,
+			m_height: 16,
+			m_texData: ycDataBlob
+			{
+				size: 280,
+				align: 0,
+				data: "V0ZMWggBAAAAAQAAAAAA/wAAAAAAAAEBAQEAAAAAAAAAAAAAAAEpKSkpAQAAAAAAAAABAQEpKSkpKSkBAQEAAAABIiIBKSkpKSkpARoaAQABIiIiIgEpKSkpARoaGhoBASIiIiIiASkpARoaGhoaAQEiAQEiIgEBAQEaGgEBGgEBAR4eAQEBAQEBAQE5OQEBAR4eHh4BAQEBAQEBATk5AQEeHh4eHgEBAQEBIisBOQEBHh4eHh4BKysBIiIrKwEBAR4eHh4BKysBIiIiIisrAQABHh4BKysrASIiIiIiKwEAAAEBASsrKysBASIiAQEAAAAAAAABKysrKwEiIgEAAAAAAAAAAAEBAQEBAQEBAAAAAAEAAAAAAA==",
+			},
+		} ],
+};
