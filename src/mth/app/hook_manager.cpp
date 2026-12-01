@@ -31,7 +31,7 @@
 namespace mth
 {
 
-HookManager::HookManager(RandoBridge &rando, const std::map<int, ScoutInfo> &scout, ApState &state, ApSaveBundleStore &bundle, IApLink &link,
+HookManager::HookManager(RandoBridge &rando, ScoutStore &scout, ApState &state, ApSaveBundleStore &bundle, IApLink &link,
                          std::function<void(const std::string &)> send_death, std::function<void *()> get_player)
     : rando_(rando), get_player_(get_player), location_hooks_(rando, &scout), boss_tracker_(rando), goal_tracker_(rando),
       death_hooks_(std::move(send_death), std::move(get_player)), ability_hooks_([&state](std::int64_t id) { return state.has_received(id); }),

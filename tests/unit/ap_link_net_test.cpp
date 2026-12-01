@@ -417,3 +417,37 @@ TEST_CASE("ApLink: Connected names the other Mina slots on our team, and SetRepl
     REQUIRE(stored[2]->slot == -1);
     REQUIRE(stored[2]->value == 65539);
 }
+
+TEST_CASE("ApLink: a scout asks for hints only when told to, and its reply carries item, receiver and flags", "[net][ap_link][scout]")
+{
+    LinkFixture f;
+    f.server.reply_to("Connect", {connected(3, {}, {}, {6, 7})});
+    f.server.reply_to(
+        "LocationScouts",
+        {{{"cmd", "LocationInfo"},
+          {"locations", {{{"item", 3001}, {"location", 6}, {"player", 3}, {"flags", 1}}, {{"item", 77}, {"location", 7}, {"player", 4}, {"flags", 0}}}}}});
+    f.connect();
+    f.wait_for<mth::ApConnected>("ApConnected");
+
+    f.link.scout_locations({6, 7}, false);
+    const mth::ApScoutInfo info = f.wait_for<mth::ApScoutInfo>("ApScoutInfo");
+    REQUIRE(f.server.received("LocationScouts").at(0).at("create_as_hint") == 0);
+    REQUIRE(f.server.received("LocationScouts").at(0).at("locations") == json::array({6, 7}));
+
+    REQUIRE(info.our_slot == 3);
+    REQUIRE(info.items.size() == 2);
+    REQUIRE(info.items[0].location == 6);
+    REQUIRE(info.items[0].item == 3001);
+    REQUIRE(info.items[0].player == 3);
+    REQUIRE(info.items[0].flags == 1u);
+    REQUIRE(info.items[1].player == 4);
+    // Each receiver and each item it gets is named.
+    REQUIRE(info.players.at(3).alias == "Mina");
+    REQUIRE(info.players.contains(4));
+    REQUIRE(info.item_names.contains({3, 3001}));
+    REQUIRE(info.item_names.contains({4, 77}));
+
+    f.link.scout_locations({6}, true);
+    REQUIRE(wait_until([&] { return f.server.received("LocationScouts").size() >= 2; }));
+    REQUIRE(f.server.received("LocationScouts").at(1).at("create_as_hint") == 2);
+}

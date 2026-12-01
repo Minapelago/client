@@ -19,6 +19,8 @@ namespace mth
 //     6+ reserved                         10 [10000..19999] bone spawn points (kBoneLocBase + bone table index)
 //                                         20+ reserved
 
+inline constexpr const char *kGameName = "Mina The Hollower"; // client/world contract; must match the apworld's game name
+
 // Vanilla game items
 // ap item id = kItemBase + game itemType (0..194; 0 = engine "None", reserved).
 inline constexpr std::int64_t kItemBase = 0;

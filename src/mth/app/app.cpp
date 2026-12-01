@@ -122,12 +122,8 @@ App::App() : bundle_store_(mod_save_dir(), {pal::log_dir(), mod_save_dir()}), lo
         },
         // on_broadcast: hand PrintJSON banners to the render thread.
         [this](const std::vector<mth::BannerSegment> &segs) { banner_queue_.push(segs); },
-        // on_scout: fill the scout map on the game thread (coordinator tick runs there).
-        [this](const std::vector<mth::ScoutInfo> &locs)
-        {
-            for (const auto &s : locs)
-                connection_.scouts[s.collection_slot] = s;
-        },
+        // on_scout: fill the scout store on the game thread (coordinator tick runs there).
+        [this](const mth::ApScoutInfo &info) { scouts_.merge(info); },
         // on_session_reset: game thread (coordinator tick), on a fresh ApConnected or ApDisconnected. connection_ is game-thread-only, so it is reset
         // here; disconnect() runs on the render thread. Also covers connecting to a new server without disconnecting.
         [this]
@@ -138,6 +134,7 @@ App::App() : bundle_store_(mod_save_dir(), {pal::log_dir(), mod_save_dir()}), lo
                       mod::save_write_enabled() ? 1 : 0);
             // A disconnect skips on_session_end, so a deathlink latched for retry would otherwise land after the player left the multiworld.
             connection_ = Connection{};
+            scouts_.forget_hints();
             hooks_->death_hooks_.reset();
         },
         // on_session_end: a different (seed, slot) authenticated. It arrives ahead of that connection's ApConnected, the safe point to drop the old session.
@@ -159,7 +156,7 @@ App::App() : bundle_store_(mod_save_dir(), {pal::log_dir(), mod_save_dir()}), lo
         });
 
     hooks_ = std::make_unique<HookManager>(
-        *rando_, connection_.scouts, state_, bundle_store_, *link_, [this](const std::string &detail) { link_->send_death(detail); }, &player_tracker::player);
+        *rando_, scouts_, state_, bundle_store_, *link_, [this](const std::string &detail) { link_->send_death(detail); }, &player_tracker::player);
     {
         overlay_root_ = std::make_unique<OverlayRoot>(*this, banner_queue_);
         pal::overlay_start(overlay_root_.get());
@@ -272,6 +269,7 @@ void App::clear_session_state()
     hooks_->clear_session_state();
     // Reset with the received stream so UpgradeState::applied_ returns to zero too and the next recompute cannot write a downgrade into the live save.
     upgrades_ = UpgradeState{};
+    scouts_ = ScoutStore{};
     pal::logf(pal::LogLevel::Info, "session: cleared previous AP connection state");
 }
 

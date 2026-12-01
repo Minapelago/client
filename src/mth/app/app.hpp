@@ -2,7 +2,6 @@
 
 #include <cstdint>
 #include <functional>
-#include <map>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -15,6 +14,7 @@
 #include "mth/core/ap/broadcast.hpp"
 #include "mth/core/ap/connect_resend_gate.hpp"
 #include "mth/core/ap/inbound_granter.hpp"
+#include "mth/core/ap/scout_store.hpp"
 #include "mth/core/console/command_queue.hpp"
 #include "mth/core/console/login_prefs.hpp"
 #include "mth/core/rules/ap_gate.hpp"
@@ -116,11 +116,13 @@ class App
         ConnectResendGate resend; // fires flush() once per (re)connection
     };
 
-    // One AP connection, replaced by assignment on every ApConnected and ApDisconnected. Game thread only. LocationHooks holds the address of scouts, so this
-    // stays a plain member.
+    // What each scouted location holds. Kept across a reconnect to the same seed and slot, so rooms entered while the link is down still show the placed
+    // items; cleared with the rest of the session. Game thread only. LocationHooks holds its address.
+    ScoutStore scouts_;
+
+    // One AP connection, replaced by assignment on every ApConnected and ApDisconnected. Game thread only.
     struct Connection
     {
-        std::map<int, ScoutInfo> scouts; // by collection slot
         bool pending_inbound_death{false};
         std::string pending_death_text; // attribution for pending_inbound_death; read only while it is set
     };

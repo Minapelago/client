@@ -31,7 +31,7 @@ class ApSaveBundleStore;
 class HookManager
 {
   public:
-    HookManager(RandoBridge &rando, const std::map<int, ScoutInfo> &scout, ApState &state, ApSaveBundleStore &bundle, IApLink &link,
+    HookManager(RandoBridge &rando, ScoutStore &scout, ApState &state, ApSaveBundleStore &bundle, IApLink &link,
                 std::function<void(const std::string &)> send_death, std::function<void *()> get_player);
 
     HookManager(const HookManager &) = delete;

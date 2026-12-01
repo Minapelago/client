@@ -4,6 +4,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -13,11 +14,30 @@
 namespace mth
 {
 
-// One scouted shop location: what AP item it holds, for whom, and its classification flags.
-// Strings are resolved in the link layer (net thread) and carried here as plain data.
+// NetworkItem classification bits.
+inline constexpr unsigned kItemFlagProgression = 1u;
+inline constexpr unsigned kItemFlagUseful = 2u;
+inline constexpr unsigned kItemFlagTrap = 4u;
+
+// A scouted location as the server reports it. Names live once per player and per item in ApScoutInfo and ScoutStore.
+struct ScoutedItem
+{
+    std::int64_t location{};
+    std::int64_t item{};
+    int player{};     // receiving slot
+    unsigned flags{}; // kItemFlag bits
+};
+
+struct ScoutPlayer
+{
+    std::string alias;
+    std::string game;
+};
+
+// Display form of one scouted location, built on demand by ScoutStore::describe.
 struct ScoutInfo
 {
-    int collection_slot{};
+    std::int64_t location{};
     std::string item_name;
     std::string player_alias;
     std::string player_game;
@@ -31,13 +51,6 @@ struct ScoutInfo
     if (info.is_self)
         return "for you";
     return "for " + info.player_alias + " (" + info.player_game + ")";
-}
-
-// Scouted locations by collection slot. Null when the slot has not been scouted.
-[[nodiscard]] inline const ScoutInfo *find_scout(const std::map<int, ScoutInfo> &scouts, int collection_slot)
-{
-    const auto it = scouts.find(collection_slot);
-    return it != scouts.end() ? &it->second : nullptr;
 }
 
 struct ReceivedItem
@@ -94,10 +107,13 @@ struct ApPrintBroadcast
 {
     std::vector<BannerSegment> segments;
 };
-// Scouted shop locations, resolved to display strings on the net thread; App fills its scout map from them on the game thread.
+// One LocationScouts reply. Names are resolved on the net thread (apclientpp resolves them only there) and sent once per player and per item.
 struct ApScoutInfo
 {
-    std::vector<ScoutInfo> locations;
+    std::vector<ScoutedItem> items;
+    std::map<int, ScoutPlayer> players;
+    std::map<std::pair<int, std::int64_t>, std::string> item_names; // by (receiving slot, item id)
+    int our_slot{-1};
 };
 
 // One key of a datastore SetReply or Retrieved. Untrusted: any client in the room can Set any key.

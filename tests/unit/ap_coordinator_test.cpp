@@ -115,3 +115,17 @@ TEST_CASE("ap_coordinator: a reconnect with no ApSessionEnded keeps the session 
     REQUIRE(end_calls == 0);
     REQUIRE(state.received_items().size() == 1);
 }
+
+TEST_CASE("ap_coordinator: connecting scouts the unchecked locations without creating hints", "[mth][ap_coordinator][scout]")
+{
+    mth::test::FakeApLink link;
+    mth::ApState state;
+    mth::ApCoordinator coord(link, state);
+
+    link.pending.push_back(mth::ApConnected{{}, "{}", 2, {5}, {6, 7, 10003}});
+    coord.tick();
+
+    REQUIRE(link.scouted_locations == std::vector<std::int64_t>{6, 7, 10003});
+    // A hint is announced to every player, so a bulk scout that asked for them would spoil the whole slot.
+    REQUIRE(link.hinted_locations.empty());
+}
