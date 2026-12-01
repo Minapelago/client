@@ -2,6 +2,8 @@
 
 #include <algorithm>
 
+#include "mth/core/ap/ap_events.hpp" // kItemFlag bits
+
 namespace mth
 {
 
@@ -67,11 +69,11 @@ std::uint32_t banner_color(std::string_view type, std::string_view explicit_colo
         return name_to_rgba(is_self ? "magenta" : "yellow");
     if (type == "item_id")
     {
-        if (item_flags & 1u) // FLAG_ADVANCEMENT (progression)
+        if (item_flags & kItemFlagProgression)
             return name_to_rgba("plum");
-        if (item_flags & 2u) // FLAG_NEVER_EXCLUDE (useful)
+        if (item_flags & kItemFlagUseful)
             return name_to_rgba("slateblue");
-        if (item_flags & 4u) // FLAG_TRAP
+        if (item_flags & kItemFlagTrap)
             return name_to_rgba("salmon");
         return name_to_rgba("cyan");
     }

@@ -293,7 +293,7 @@ TEST_CASE("rando_bridge: a removed location is not reconciled or scouted", "[mth
     REQUIRE_FALSE(bridge.reconcile_server_checked(40));
     REQUIRE_FALSE(save.is_checked(40));
 
-    bridge.request_scouts({5, 40});
+    bridge.request_hints({5, 40});
     REQUIRE(link.scouted_locations == std::vector<std::int64_t>{ap_loc_id(5)});
 
     REQUIRE(bridge.removed_slots() == std::set<std::int64_t>{ap_loc_id(40)});

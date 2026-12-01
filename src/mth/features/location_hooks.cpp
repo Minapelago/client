@@ -25,7 +25,7 @@ namespace
 {
 
 mth::RandoBridge *g_bridge = nullptr;
-const std::map<int, mth::ScoutInfo> *g_scout = nullptr;
+mth::ScoutStore *g_scout = nullptr;
 
 // Kear key gating (slot_data "kear_rando"), game thread only. Neutralize runs in every AP mode: a kear pickup is an AP location, so the free key its collect
 // grants is cancelled. Suppress (pin usable keys to 0 via reconcile) runs only in the AP-item modes; vanilla mode credits received Universal Kears instead
@@ -412,33 +412,32 @@ bool on_shop_flatten()
     return g_bridge != nullptr;
 }
 
-// ShopMenu::SetCursor post-hook: scouts any unscouted AP box location, then rewrites the selected box's name and description from the scout map, leaving
+// ShopMenu::SetCursor post-hook: requests hints for the AP box locations, then rewrites the selected box's name and description from the scout store, leaving
 // vanilla text otherwise. The enumerate sink is captureless because g_bridge/g_scout are file-scope globals.
 void on_shop_set_cursor(void *shop_menu)
 {
     if (g_bridge == nullptr || g_scout == nullptr)
         return;
 
-    // Scout every box location missing from the scout map. One whose reply has not landed is re-requested on the next cursor move; the server dedups the scout
-    // and hint, so retrying is cheap.
-    std::vector<int> unknown;
+    // Hints every box location once per connection. The text comes from the connect-time scout.
+    std::vector<int> to_hint;
     mth::shop_enumerate_locs(
         shop_menu,
         [](int loc, void *ctx)
         {
             auto *u = static_cast<std::vector<int> *>(ctx);
-            if (loc >= 0 && g_bridge->is_ap_location(loc) && !g_scout->contains(loc))
+            if (loc >= 0 && g_bridge->is_ap_location(loc) && g_scout->mark_hinted(mth::ap_loc_id(loc)))
                 u->push_back(loc);
         },
-        &unknown);
-    if (!unknown.empty())
-        g_bridge->request_scouts(unknown);
+        &to_hint);
+    if (!to_hint.empty())
+        g_bridge->request_hints(to_hint);
 
     const int loc = mth::shop_selected_loc(shop_menu);
     if (loc < 0)
         return;
-    const mth::ScoutInfo *si = mth::find_scout(*g_scout, loc);
-    if (si == nullptr)
+    const std::optional<mth::ScoutInfo> si = g_scout->describe(mth::ap_loc_id(loc));
+    if (!si)
         return; // not scouted yet / not AP -> leave vanilla text
 
     void *name_w = mth::shop_name_widget(shop_menu);
@@ -508,7 +507,7 @@ int on_item_collected_query(int loc_idx, bool ownership_query)
 namespace mth
 {
 
-LocationHooks::LocationHooks(RandoBridge &bridge, const std::map<int, ScoutInfo> *scout)
+LocationHooks::LocationHooks(RandoBridge &bridge, ScoutStore *scout)
 {
     g_bridge = &bridge;
     g_scout = scout;

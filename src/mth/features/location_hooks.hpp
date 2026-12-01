@@ -1,9 +1,8 @@
 #pragma once
 
 #include <functional>
-#include <map>
 
-#include "mth/core/ap/ap_events.hpp"
+#include "mth/core/ap/scout_store.hpp"
 #include "pal/scoped_hook.hpp"
 
 namespace mth
@@ -17,8 +16,8 @@ class RandoBridge;
 class LocationHooks
 {
   public:
-    // `scout` may be null. When set, shop box text (name/desc/color) comes from scouted AP data; when null, the shop text hook is not installed.
-    explicit LocationHooks(RandoBridge &bridge, const std::map<int, ScoutInfo> *scout = nullptr);
+    // `scout` may be null, which leaves shop box text vanilla.
+    explicit LocationHooks(RandoBridge &bridge, ScoutStore *scout = nullptr);
     LocationHooks(const LocationHooks &) = delete;
     LocationHooks &operator=(const LocationHooks &) = delete;
 

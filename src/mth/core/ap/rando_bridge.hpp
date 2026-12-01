@@ -39,8 +39,8 @@ class RandoBridge
     // Resend the full checked-set (server dedups). Call on (re)connect.
     void flush();
 
-    // Requests scout info for the given collection slots, dropping non-AP-location ones; results arrive as an ApScoutInfo event.
-    void request_scouts(const std::vector<int> &collection_slots);
+    // Scouts the given collection slots with a hint for each, dropping non-AP-location ones; results arrive as an ApScoutInfo event.
+    void request_hints(const std::vector<int> &collection_slots);
 
     // Send the AP goal (final boss defeated). One-shot per session; no-op unless authenticated.
     void send_goal();

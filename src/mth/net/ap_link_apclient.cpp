@@ -10,7 +10,7 @@
 #include <apclient.hpp>
 #include <apuuid.hpp>
 
-#include "mth/core/ap/ap_ids.hpp" // kLocBase
+#include "mth/core/ap/ap_ids.hpp" // kGameName
 #include "mth/core/ap/broadcast.hpp"
 #include "mth/core/ap/connect_target.hpp"
 #include "mth/core/ap/ghost_stream.hpp"
@@ -21,8 +21,7 @@
 
 namespace
 {
-constexpr const char *kGameName = "Mina The Hollower"; // client/world contract; must match the apworld's game name
-constexpr int kItemHandling = 0b111;                   // remote + own-world + starting inventory
+constexpr int kItemHandling = 0b111; // remote + own-world + starting inventory
 constexpr std::chrono::seconds kConnectTimeout{30};
 
 std::optional<std::int64_t> as_int(const nlohmann::json &v)
@@ -108,16 +107,16 @@ void ApLink::send_locations(const std::vector<std::int64_t> &location_ids)
         });
 }
 
-void ApLink::scout_locations(const std::vector<std::int64_t> &location_ids)
+void ApLink::scout_locations(const std::vector<std::int64_t> &location_ids, bool create_hints)
 {
     enqueue(
-        [this, location_ids]
+        [this, location_ids, create_hints]
         {
             if (!client_ || location_ids.empty())
                 return;
             std::list<int64_t> ids(location_ids.begin(), location_ids.end());
-            // create_as_hint=2: free hints for the scouted shop contents; the server dedups re-scouted locations.
-            client_->LocationScouts(ids, 2);
+            // create_as_hint 2 hints only locations not hinted before, so a re-scout announces nothing.
+            client_->LocationScouts(ids, create_hints ? 2 : 0);
         });
 }
 
@@ -464,25 +463,23 @@ void ApLink::setup_handlers(const std::string &slot, const std::string &password
                 push_event(mth::ApLocationsChecked{std::vector<std::int64_t>(locations.begin(), locations.end())});
         });
 
-    // LocationScouts replies. Names resolve here (apclientpp resolution is net-thread-only), then plain ScoutInfo goes over the event queue.
+    // LocationScouts replies. Names resolve here (apclientpp resolution is net-thread-only), once per player and per item.
     client_->set_location_info_handler(
         [this](const std::list<APClient::NetworkItem> &items)
         {
-            std::vector<mth::ScoutInfo> out;
-            out.reserve(items.size());
-            const int our_slot = client_->get_player_number();
+            mth::ApScoutInfo out;
+            out.items.reserve(items.size());
+            out.our_slot = client_->get_player_number();
             for (const auto &it : items)
             {
-                mth::ScoutInfo si;
-                si.collection_slot = static_cast<int>(it.location - mth::kLocBase);
-                si.player_game = client_->get_player_game(it.player);
-                si.item_name = client_->get_item_name(it.item, si.player_game);
-                si.player_alias = client_->get_player_alias(it.player);
-                si.item_flags = it.flags;
-                si.is_self = (it.player == our_slot);
-                out.push_back(std::move(si));
+                out.items.push_back({it.location, it.item, it.player, it.flags});
+                auto [player, added] = out.players.try_emplace(it.player);
+                if (added)
+                    player->second = {client_->get_player_alias(it.player), client_->get_player_game(it.player)};
+                if (auto [name, fresh] = out.item_names.try_emplace({it.player, it.item}); fresh)
+                    name->second = client_->get_item_name(it.item, player->second.game);
             }
-            push_event(mth::ApScoutInfo{std::move(out)});
+            push_event(std::move(out));
         });
 
     // A stock server stamps the setter on every SetReply, so one without an integer slot is dropped and -1 keeps meaning a Retrieved entry.
