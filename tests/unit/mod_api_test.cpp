@@ -257,6 +257,7 @@ TEST_CASE("mod: DebugDraw and level_to_world fail closed without their entries",
     float out[2] = {7.0f, 7.0f};
     CHECK(mod::debug_draw("World") == nullptr);
     CHECK_FALSE(mod::debug_draw_load_font());
+    CHECK_FALSE(mod::data_file_available("ap/apItem.anb.yc"));
     CHECK_FALSE(mod::level_to_world(10.0f, 20.0f, out));
     CHECK(out[0] == 7.0f);
     mod::debug_draw_text(&game, "10000", pos, 0.6f, 0xff50e6ffu);

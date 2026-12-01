@@ -1,7 +1,9 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
+#include "mth/core/ap/item_display.hpp"
 #include "mth/core/game/game_tables.hpp"
 
 namespace mth::tables
@@ -15,6 +17,9 @@ void resolve();
 
 // storage-kind int of an itemType row; -1 if out of range or unresolved.
 [[nodiscard]] int storage_kind(int item_type);
+
+// The sprite fields of an itemType row, with an empty string read as null; nullopt if out of range or unresolved.
+[[nodiscard]] std::optional<ItemRow> sprite_row(int item_type);
 
 // storage-kind of a location's vanilla contents (the native reload gate keys on vanilla).
 [[nodiscard]] int native_location_kind(int loc_idx);

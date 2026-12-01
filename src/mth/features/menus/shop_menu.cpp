@@ -53,7 +53,6 @@ constexpr std::ptrdiff_t kShopBoxArrayOff = 0x1c8;
 constexpr std::ptrdiff_t kShopBoxCountOff = 0x1d0;
 constexpr std::ptrdiff_t kShopCursorOff = 0x1d8;
 constexpr std::ptrdiff_t kShopModeOff = 0x23c;
-constexpr std::ptrdiff_t kShopBoxItemTypeOff = 0xcc; // ShopItem -> itemType (box's item kind)
 constexpr int kShopSkipItemType = 0x65;
 
 // ShopMenu mode at +0x23c: the ctor zeroes it and stores 1 for the shop named `Color` (the Atelier's "Custom Fitting" appearance menu), whose SetupBoxes takes
@@ -142,7 +141,7 @@ int shop_selected_loc(void *shop_menu)
     void *box = boxes[cursor];
     if (!pal::pointer_looks_valid(box))
         return -1;
-    const int item_type = pal::at<int>(box, kShopBoxItemTypeOff);
+    const int item_type = pal::at<int>(box, layout::kShopBoxItemTypeOff);
     if (item_type == kShopSkipItemType)
         return -1;
     // Sold-out box: stock count 0 (same field the ShopItem::Refresh hook zeroes for a fully-bought slot).

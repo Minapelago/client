@@ -764,13 +764,18 @@ void *debug_draw(const char *layer)
     return layer != nullptr && has(&MinaModAPI::GetDebugDraw) ? g_mod_api->GetDebugDraw(layer) : nullptr;
 }
 
+bool data_file_available(const char *path)
+{
+    if (path == nullptr || !has(&MinaModAPI::CreateFileRef) || !has(&MinaModAPI::FileRefWaitForLoaded))
+        return false;
+    // Never destroyed: users resolve the file by name later, and releasing the last ref could unload it.
+    ycFileRefBase *ref = g_mod_api->CreateFileRef(path);
+    return ref != nullptr && g_mod_api->FileRefWaitForLoaded(ref);
+}
+
 bool debug_draw_load_font()
 {
-    if (!has(&MinaModAPI::CreateFileRef) || !has(&MinaModAPI::FileRefWaitForLoaded))
-        return false;
-    // Never destroyed: ycDrawUtil::Text resolves the font by name on each call, and releasing the last ref could unload the file.
-    ycFileRefBase *ref = g_mod_api->CreateFileRef("debugdraw.font.yc");
-    return ref != nullptr && g_mod_api->FileRefWaitForLoaded(ref);
+    return data_file_available("debugdraw.font.yc");
 }
 
 void debug_draw_text(void *dd, const char *text, const float pos[3], float size, std::uint32_t rgba)
@@ -994,6 +999,27 @@ void game_anim_play(void *anim, const char *seq, std::int32_t loops, float speed
 {
     if (anim != nullptr && seq != nullptr && has(&MinaModAPI::GameAnimPlay))
         g_mod_api->GameAnimPlay(static_cast<ycComponent *>(anim), seq, loops, speed, force);
+}
+
+bool game_anim_init(void *anim, const char *sheet)
+{
+    if (anim == nullptr || sheet == nullptr || !has(&MinaModAPI::GameAnimInit))
+        return false;
+    g_mod_api->GameAnimInit(static_cast<ycComponent *>(anim), sheet, nullptr);
+    return true;
+}
+
+void *game_anim_palette(void *anim)
+{
+    if (anim == nullptr || !has_appended(&MinaModAPI::GameAnimGetPalette))
+        return nullptr;
+    return g_mod_api->GameAnimGetPalette(static_cast<ycComponent *>(anim));
+}
+
+void game_anim_set_palette_file(void *anim, const char *palette)
+{
+    if (anim != nullptr && palette != nullptr && has_appended(&MinaModAPI::GameAnimSetPaletteFile))
+        g_mod_api->GameAnimSetPaletteFile(static_cast<ycComponent *>(anim), palette);
 }
 
 std::string_view game_anim_seq_name(void *anim)

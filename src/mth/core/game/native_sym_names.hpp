@@ -53,6 +53,7 @@ inline constexpr HookAnchor kHookAnchors[] = {
     // Its carved signature broke on r149150. The API has no grant-by-type call, so the address is needed to call it.
     {on_pickup_done, "ItemsOnPickupDone"},
     {game_fixed_update, "FixedUpdate"},
+    {shop_item_refresh, "ShopItemRefresh"},
 };
 
 namespace detail

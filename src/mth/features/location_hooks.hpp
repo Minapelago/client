@@ -16,7 +16,7 @@ class RandoBridge;
 class LocationHooks
 {
   public:
-    // `scout` may be null, which leaves shop box text vanilla.
+    // `scout` may be null, which leaves shop box text and item visuals vanilla.
     explicit LocationHooks(RandoBridge &bridge, ScoutStore *scout = nullptr);
     LocationHooks(const LocationHooks &) = delete;
     LocationHooks &operator=(const LocationHooks &) = delete;

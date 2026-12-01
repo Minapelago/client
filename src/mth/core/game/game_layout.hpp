@@ -12,10 +12,11 @@ namespace mth::layout
 // s_rItems: per-itemType row table.
 inline constexpr int kItemTypeCount = 195;
 inline constexpr int kItemEntryStride = 0x68;
-inline constexpr std::ptrdiff_t kItemKindOff = 0x28;    // storage-kind (int)
-inline constexpr std::ptrdiff_t kItemAtlasOff = 0x30;   // icon atlas (char*)
-inline constexpr std::ptrdiff_t kItemAnimOff = 0x38;    // anim name (char*)
-inline constexpr std::ptrdiff_t kItemPaletteOff = 0x58; // palette (char*)
+inline constexpr std::ptrdiff_t kItemKindOff = 0x28;          // storage-kind (int)
+inline constexpr std::ptrdiff_t kItemAtlasOff = 0x30;         // icon atlas (char*)
+inline constexpr std::ptrdiff_t kItemAnimOff = 0x38;          // anim name (char*)
+inline constexpr std::ptrdiff_t kItemSpritePaletteOff = 0x48; // sprite palette override (char*), empty on most rows
+inline constexpr std::ptrdiff_t kItemPaletteOff = 0x58;       // palette (char*)
 
 // s_rItemCollection: per-location row table.
 inline constexpr int kLocationCount = 361;
@@ -67,7 +68,13 @@ inline constexpr std::ptrdiff_t kWorldGamestateFlagOff = 0x1864;
 // Pickup entity (verified by the startup self-check in the Pickup::Init hook).
 inline constexpr std::ptrdiff_t kPickupLocIdxOff = 0x380;
 inline constexpr std::ptrdiff_t kPickupItemTypeOff = 0x384;
-inline constexpr std::ptrdiff_t kPickupKilledFlagOff = 0x160;      // unsigned; bit 0 = killed
+inline constexpr std::ptrdiff_t kPickupPaletteComponentOff = 0x128; // ycPaletteComponent*
+inline constexpr std::ptrdiff_t kPickupSeqNameOff = 0x328;          // const char*; InitState/UpdateState replay it
+inline constexpr std::ptrdiff_t kPickupKilledFlagOff = 0x160;       // unsigned; bit 0 = killed
+// Bits of the same word. With all three groups set, GameAnim::Init loads "<sheet>_Tower.anb.yc", and a missing file aborts the game.
+inline constexpr unsigned kComponentInTowerFlag = 0x8000;
+inline constexpr unsigned kComponentTowerScrollFlags = 0x110000;
+inline constexpr unsigned kComponentTowerSheetFlag = 0x200000;
 inline constexpr std::ptrdiff_t kPickupSaveTrackedFlagOff = 0x3ac; // u8; nonzero = collected-state self-kill gate armed (#93)
 
 // AP dummy item: itemType 1 (Shop_Exit, dead data) patched to kind 0 with sprite
@@ -83,6 +90,7 @@ inline constexpr int kItemVialUpgrade = 0x47;
 // KeyBlock / SaveSlot lock bits.
 inline constexpr std::ptrdiff_t kKeyBlockSlotOff = 0x2d0;     // int: cached slot, -1 = name-scan (non-PairLock)
 inline constexpr std::ptrdiff_t kKeyBlockEntityRefOff = 0xa8; // start of the +0xa8 -> +0x40 -> +0xd0 name-key chain
+inline constexpr std::ptrdiff_t kEntitySpawnPointOff = 0x40;  // ycEntity -> SpawnPoint*, the second hop of that chain
 inline constexpr std::ptrdiff_t kSaveBlockUnlockOff = 0x200;  // u64 lock-unlocked bitfield in SaveSlot
 inline constexpr std::ptrdiff_t kSaveKearBitsOff = 0x1f0;     // u64 kear-collected bitfield in SaveSlot
 inline constexpr std::ptrdiff_t kSaveKearSpentOff = 0x1f8;    // int spent-counter (see kPlayerKearSpentOff for the mirror)
@@ -117,8 +125,11 @@ inline constexpr std::ptrdiff_t kSaveWeaponMoldLatchOff = 0xc74; // byte: "mold 
 
 // KeyBlockChain (multi-block lock). Build-drift; opened by req-state 2 + commit. Slot resolves from
 // the chain's SpawnPoint name-key (no cached slot).
-inline constexpr std::ptrdiff_t kChainSpawnPointOff = 0x1c0;   // SpawnPoint* the chain gates (0 if none found)
-inline constexpr std::ptrdiff_t kSpawnPointNameKeyOff = 0xd0;  // u64 name-hash on the SpawnPoint (fallback: *(sp)+0x28)
+inline constexpr std::ptrdiff_t kChainSpawnPointOff = 0x1c0;  // SpawnPoint* the chain gates (0 if none found)
+inline constexpr std::ptrdiff_t kSpawnPointNameKeyOff = 0xd0; // u64 name-hash on the SpawnPoint (fallback: *(sp)+0x28)
+inline constexpr std::ptrdiff_t kSpawnPointChildOff = 0x50;   // SpawnPoint*: a chest's contents
+inline constexpr std::ptrdiff_t kSpawnPointTypeOff = 0xa4;    // int entity type
+inline constexpr int kEntityTypePickup = 0x24;
 inline constexpr std::ptrdiff_t kChainStateCurOff = 0x18c;     // int current state (2 = opening/kill)
 inline constexpr std::ptrdiff_t kChainStateReqOff = 0x194;     // int requested next state
 inline constexpr std::ptrdiff_t kChainStatePendingOff = 0x198; // u8 transition-pending flag (set 1 to commit)
@@ -126,6 +137,10 @@ inline constexpr int kChainOpenState = 2;                      // state whose Up
 
 // Kear-locked Chest. Slot resolves via the +0xa8 -> +0x40 -> +0xd0 SpawnPoint name-key chain (no cached slot).
 inline constexpr std::ptrdiff_t kChestLockedFlagOff = 0x265; // u8 (0x101 word): nonzero = needs a kear to open
+
+// Any Chest.
+inline constexpr std::ptrdiff_t kChestTrinketStyleOff = 0x268; // u8: nonzero = trinket chest; also picks the break particles
+inline constexpr int kChestBodyPaletteIndex = 2;               // the one index the vanilla red chest recolours
 
 // GameComponent fields, same on both builds: the main GameAnim, a Player's body (Player::IsBurrowAnim, Linux 0xd81784, Windows 0x1409f45f1), and the
 // collision layer that sets the sprite's depth bias (Linux 0xbe43fa, Windows 0x1408d6fcb).
@@ -207,8 +222,15 @@ inline constexpr std::ptrdiff_t kNpcEntityInteractOff = 0x1b0; // NPCEntity -> I
 
 // ShopItem / ShopItemDef. A slot is a chain of ShopItemDef variants (one per level, rising price)
 // linked via +0x28, each carrying its own cached loc_idx. Same offsets on both platforms.
+inline constexpr std::ptrdiff_t kShopItemIconOff = 0x40;             // ycCutterAnimComponent*, not a GameAnim
+inline constexpr std::ptrdiff_t kShopBoxItemTypeOff = 0xcc;          // ShopItem -> the itemType its box displays
+inline constexpr std::ptrdiff_t kShopItemIconOffsetOff = 0xd0;       // float x, y; ShopItem::Update places the icon from it every frame
+inline constexpr std::ptrdiff_t kShopItemPaletteComponentOff = 0xe0; // ycPaletteComponent*
+inline constexpr std::ptrdiff_t kShopItemVisibleOff = 0xe9;          // u8
+inline constexpr int kShopIconPaletteGroup = 3;
 inline constexpr std::ptrdiff_t kShopItemDefOff = 0xf8;   // ShopItem -> active ShopItemDef*
 inline constexpr std::ptrdiff_t kShopItemStockOff = 0xec; // ShopItem stock count; 0 renders the "sold out" box
+inline constexpr std::ptrdiff_t kShopDefFlagsOff = 0x18;  // ShopItemDef flags; bit 0 = never shows sold out
 inline constexpr std::ptrdiff_t kShopDefLocOff = 0x48;    // ShopItemDef cached GetCollectionIndex == loc_idx
 inline constexpr std::ptrdiff_t kShopDefNextOff = 0x28;   // ShopItemDef -> next variant (level chain), null-terminated
 

@@ -15,6 +15,7 @@
 #include "mth/core/game/game_symbols.hpp"
 #include "mth/features/bone_hooks.hpp"
 #include "mth/features/game_table_access.hpp"
+#include "mth/features/item_visuals.hpp"
 #include "mth/features/menus/shop_menu.hpp"
 #include "mth/features/name_key.hpp"
 #include "pal/pal_game.hpp"
@@ -273,9 +274,13 @@ void repl_pickup_init(void *self, int item_type, int loc_idx, bool flag)
     if (!g_pickup_offsets_ok || g_bridge == nullptr)
         return;
 
+    const std::int64_t location = bone != nullptr ? mth::bone_location_id(*bone) : loc_idx >= 0 ? mth::ap_loc_id(loc_idx) : -1;
+    if (location >= 0)
+        mth::item_visuals::apply_pickup(self, location);
+
     if (bone != nullptr)
     {
-        const int id = mth::bone_location_id(*bone);
+        const int id = static_cast<int>(location);
         const bool killed = (pal::at<unsigned>(self, mth::layout::kPickupKilledFlagOff) & 1u) != 0;
         if (mth::should_destroy_bone(g_bridge->is_checked(id), killed) && mod::queue_destroy_available() && queue_destroy_pickup(self))
             pal::logf(pal::LogLevel::Debug, "outbound: already-checked AP bone location %d -> QueueDestroy", id);
@@ -511,6 +516,7 @@ LocationHooks::LocationHooks(RandoBridge &bridge, ScoutStore *scout)
 {
     g_bridge = &bridge;
     g_scout = scout;
+    item_visuals::install(scout);
     tables::resolve();
     tables::repurpose_dummy_item();
 
