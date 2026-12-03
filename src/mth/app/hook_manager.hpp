@@ -15,6 +15,7 @@
 #include "mth/features/save_pollers.hpp"
 #include "mth/features/save_takeover.hpp"
 #include "mth/features/scene_gates/intro_chest_gate.hpp"
+#include "mth/features/scene_gates/ladder_door_gate.hpp"
 #include "mth/features/scene_gates/sewer_cat_gate.hpp"
 #include "mth/features/trap_hooks.hpp"
 
@@ -63,6 +64,7 @@ class HookManager
     LockHooks lock_hooks_;
     DeathHooks death_hooks_;
     AbilityHooks ability_hooks_;
+    LadderDoorGate ladder_door_gate_;
     SewerCatGate sewer_cat_gate_; // reads vendor_lockout_
     IntroChestGate intro_chest_gate_;
     ModifierHooks modifier_hooks_; // its save-loaded callback uses location_hooks_, boss_tracker_ and vendor_lockout_

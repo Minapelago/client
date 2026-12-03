@@ -150,6 +150,7 @@ void HookManager::drain(void *world, float step_seconds)
     lock_hooks_.sweep(); // open already-spawned KeyBlock / KeyBlockChain locks and kear-locked chests
     ability_hooks_.enforce_train_tick();
     ability_hooks_.enforce_burrow_tick(get_player_ ? get_player_() : nullptr);
+    ladder_door_gate_.tick(ability_hooks_.blocked(Ability::RopeClimb));
     sewer_cat_gate_.tick();   // self-gated on the vendor lockout; walks nothing when it is clear
     intro_chest_gate_.tick(); // self-gated on the armed flag; walks nothing when it is clear
     ghost_players_.tick(world, step_seconds);
@@ -167,6 +168,7 @@ void HookManager::on_world_destroy()
     location_hooks_.reset_native_bits(); // backstop for a build where ModifierHooks' ActivateSaveSlot detour does not resolve
     ability_hooks_.on_world_destroy();
     lock_hooks_.on_world_destroy(); // the tracked chests died with the world
+    ladder_door_gate_.on_world_destroy();
     sewer_cat_gate_.on_world_destroy();
     intro_chest_gate_.on_world_destroy();
     status_menu_caps_.on_world_destroy();

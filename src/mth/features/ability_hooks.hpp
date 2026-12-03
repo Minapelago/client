@@ -24,6 +24,10 @@ class AbilityHooks
 
     void set_randomized(Ability a, bool on);
     void set_enforce(bool on); // authed && active save slot is the AP slot
+    [[nodiscard]] bool blocked(Ability a) const
+    {
+        return gate_.blocked(a, enforce_, is_granted_);
+    }
     // Per-destination train gating (train_rando, #98): builds the granted-line mask from received ticket itemTypes, and enforce_train_tick clamps the SaveSlot
     // unlocked-lines bitfield to it so a station visit does not unlock its destination.
     void set_train_gate(bool rando_active, const ApState &state);

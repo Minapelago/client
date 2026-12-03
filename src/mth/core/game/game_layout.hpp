@@ -87,6 +87,11 @@ inline constexpr int kDummyAssetDonor = 40;
 inline constexpr int kItemHealingVialFirst = 0x12;
 inline constexpr int kItemVialUpgrade = 0x47;
 
+// WarpDoor. Same on both builds.
+inline constexpr std::ptrdiff_t kWarpDoorEnabledOff = 0x2a5;  // bool: at 0 the door takes no player; ctor sets 1, some bosses clear it
+inline constexpr std::ptrdiff_t kWarpDoorWarpTypeOff = 0x2ac; // int
+inline constexpr int kWarpTypeOntoRope = 7;                   // the arriving player is attached to the nearest rope
+
 // KeyBlock / SaveSlot lock bits.
 inline constexpr std::ptrdiff_t kKeyBlockSlotOff = 0x2d0;     // int: cached slot, -1 = name-scan (non-PairLock)
 inline constexpr std::ptrdiff_t kKeyBlockEntityRefOff = 0xa8; // start of the +0xa8 -> +0x40 -> +0xd0 name-key chain
