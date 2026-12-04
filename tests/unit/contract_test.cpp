@@ -17,6 +17,7 @@
 #include "mth/core/game/bone_locations.hpp"
 #include "mth/core/game/game_layout.hpp"
 #include "mth/core/game/modifiers.hpp"
+#include "mth/core/game/rope_table.hpp"
 #include "mth/core/rules/goal.hpp"
 #include "mth/core/rules/kear_completion.hpp"
 
@@ -82,9 +83,9 @@ std::vector<std::int64_t> all_area_kears()
 
 // Every key parse_slot_data reads.
 const std::set<std::string> kClientSlotKeys = {
-    "ossex_start", "kear_rando",  "burrow_rando",        "swim_rando",     "rope_rando",        "puff_rando",        "spring_rando",
-    "carry_rando", "train_rando", "train_pass_cost",     "death_link",     "max_stat_level",    "goal_config",       "goal_generators",
-    "goal_bosses", "wallet_cap",  "mirror_switch_rando", "lit_generators", "broken_generators", "removed_locations", "merciless_deathlink",
+    "ossex_start",         "kear_rando",      "burrow_rando",      "swim_rando",        "rope_rando",          "puff_rando",      "spring_rando", "carry_rando",
+    "train_rando",         "train_pass_cost", "death_link",        "max_stat_level",    "goal_config",         "goal_generators", "goal_bosses",  "wallet_cap",
+    "mirror_switch_rando", "lit_generators",  "broken_generators", "removed_locations", "merciless_deathlink", "rope_shuffle",
 };
 } // namespace
 
@@ -122,11 +123,13 @@ TEST_CASE("every apworld item id decodes to something the client grants", "[cont
             CHECK(id - mth::kAbilityItemBase < mth::kAbilityCount);
         else if (id < mth::kTrapItemBase)
             CHECK(mth::is_astral_platform_item(id));
-        else
+        else if (id < mth::kRopeItemBase)
         {
             REQUIRE(mth::is_trap_item(id));
             CHECK(mth::trap_for_modifier(mth::trap_modifier_index(id)) != nullptr);
         }
+        else
+            CHECK(id - mth::kRopeItemBase < mth::kRopeCount);
     }
 }
 

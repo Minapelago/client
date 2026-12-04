@@ -50,6 +50,7 @@ struct SlotDataConfig
     bool wallet_cap{false};                                  // "wallet_cap": cap the bone wallet by received wallet items
     // "mirror_switch_rando": the Mirrors End shortcut switches are AP items. Absent means vanilla, since nothing could grant them otherwise.
     bool mirror_switch_rando{false};
+    bool rope_shuffle{false};                 // "rope_shuffle": each rope and ladder stays hidden until its own AP item arrives
     std::uint32_t lit_generator_lamp_mask{0}; // "lit_generators": force these Ossex fountain lamps lit (visual only)
     // "removed_locations": ids the apworld pruned from the pool; treated as already collected.
     std::vector<std::int64_t> removed_locations{};
