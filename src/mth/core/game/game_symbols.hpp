@@ -94,6 +94,10 @@ inline constexpr const char *level_up_menu_update = "_ZN11LevelUpMenu6UpdateEP20
 // native water accessor.
 inline constexpr const char *player_set_burrow_ground = "_ZN6Player15SetBurrowGroundEv";
 inline constexpr const char *player_rope_climb_start = "_ZN6Player14RopeClimbStartEP13GameComponentbb";
+// Rope shuffle: runs every frame for every live rope and ladder. Windows finds it by signature.
+inline constexpr const char *climbing_rope_update_state = "_ZN12ClimbingRope11UpdateStateEv";
+// float *(SpawnPoint *, int): the spawn point's value in the save slot, created on first use. The int is unread. Windows finds it by signature.
+inline constexpr const char *spawn_point_ref_save_data = "_ZN10SpawnPoint11RefSaveDataEi";
 inline constexpr const char *bounce_plant_collide = "_ZN11BouncePlant11CollideWithER18PhysicsContactPair";
 // Floating puffs bounce inline in CollideWith; ground/burrow-underable puffs launch out-of-line here
 // (called from Player land/wall/update paths), so both chokepoints must be gated (issue #47).

@@ -44,6 +44,14 @@
   {
    "name": "_ZN21ycCutterAnimComponent4InitE11ycStringRefP16ycPaletteTexture",
    "kind": "Code"
+  },
+  {
+   "name": "_ZN12ClimbingRope11UpdateStateEv",
+   "kind": "Code"
+  },
+  {
+   "name": "_ZN10SpawnPoint11RefSaveDataEi",
+   "kind": "Code"
   }
  ],
  "windows": {
@@ -83,6 +91,12 @@
   },
   "_ZN21ycCutterAnimComponent4InitE11ycStringRefP16ycPaletteTexture": {
    "rva": 621520
+  },
+  "_ZN12ClimbingRope11UpdateStateEv": {
+   "rva": 7914688
+  },
+  "_ZN10SpawnPoint11RefSaveDataEi": {
+   "rva": 11233184
   }
  },
  "linux": {

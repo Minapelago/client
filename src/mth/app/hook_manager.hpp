@@ -12,6 +12,7 @@
 #include "mth/features/lock_hooks.hpp"
 #include "mth/features/menus/status_menu_caps.hpp"
 #include "mth/features/modifier_hooks.hpp"
+#include "mth/features/rope_shuffle.hpp"
 #include "mth/features/save_pollers.hpp"
 #include "mth/features/save_takeover.hpp"
 #include "mth/features/scene_gates/intro_chest_gate.hpp"
@@ -65,6 +66,7 @@ class HookManager
     DeathHooks death_hooks_;
     AbilityHooks ability_hooks_;
     LadderDoorGate ladder_door_gate_;
+    RopeShuffle rope_shuffle_;    // the ropes console command switches it
     SewerCatGate sewer_cat_gate_; // reads vendor_lockout_
     IntroChestGate intro_chest_gate_;
     ModifierHooks modifier_hooks_; // its save-loaded callback uses location_hooks_, boss_tracker_ and vendor_lockout_

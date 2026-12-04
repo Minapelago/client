@@ -92,6 +92,18 @@ inline constexpr std::ptrdiff_t kWarpDoorEnabledOff = 0x2a5;  // bool: at 0 the 
 inline constexpr std::ptrdiff_t kWarpDoorWarpTypeOff = 0x2ac; // int
 inline constexpr int kWarpTypeOntoRope = 7;                   // the arriving player is attached to the nearest rope
 
+// ClimbingRope (every rope and ladder). Same on both builds.
+inline constexpr std::ptrdiff_t kRopeAnimOff = 0x120;         // GameAnim* of the rope's top, which plays "coiled" or "uncoiled"
+inline constexpr std::ptrdiff_t kRopeStateOff = 0x1ac;        // int: current state of the rope's state machine
+inline constexpr std::ptrdiff_t kRopeNextStateOff = 0x1b4;    // int: requested state
+inline constexpr std::ptrdiff_t kRopeStatePendingOff = 0x1b8; // bool: the request is taken on the next state machine update
+inline constexpr std::ptrdiff_t kRopeUncoiledOff = 0x2e0;     // bool: at 1 the idle state drops the segments one by one, then takes climbers
+inline constexpr std::ptrdiff_t kRopeLadderOff = 0x2e8;       // int: 1 for a ladder, which has its own anim names
+inline constexpr std::ptrdiff_t kRopeEnabledOff = 0x353;      // bool: at 0 no player can uncoil, climb or grab the rope
+// The game's own state for a rope that exists but is not there yet: not drawn, and it only waits for the enabled byte to return to idle.
+inline constexpr int kRopeStateIdle = 0;    // waits for a player; drops the segments of an uncoiled rope
+inline constexpr int kRopeStateHidden = 10; // not drawn; goes back to idle once the enabled byte is set
+
 // KeyBlock / SaveSlot lock bits.
 inline constexpr std::ptrdiff_t kKeyBlockSlotOff = 0x2d0;     // int: cached slot, -1 = name-scan (non-PairLock)
 inline constexpr std::ptrdiff_t kKeyBlockEntityRefOff = 0xa8; // start of the +0xa8 -> +0x40 -> +0xd0 name-key chain

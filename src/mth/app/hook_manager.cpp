@@ -51,6 +51,7 @@ HookManager::HookManager(RandoBridge &rando, ScoutStore &scout, ApState &state, 
 {
     install_pawn_shop_hook([this, &state] { return vendor_locked(state); });
     install_fountain_lamp_hook();
+    install_rope_shuffle_hook(rope_shuffle_);
     // The title gate owns the only StartGame detour, which calls into the takeover.
     install_title_gate([&state] { return state.phase() == ConnectionPhase::Connected; }, [this] { return save_takeover_.begin(); });
     location_hooks_.set_player_getter(get_player_); // kear key edits mirror Player+0x11b0 (#130)
@@ -120,6 +121,7 @@ void HookManager::tick(ApState &state, const SessionPolicy &policy, int save_gam
     const bool armed = authed || policy.console_abilities;
     const bool slot_ok = !authed ? true : (save_game_slot >= 0 && modifier_hooks_.captured_ap_slot() == save_game_slot);
     ability_hooks_.set_enforce(armed && slot_ok);
+    rope_shuffle_.tick(state, armed && slot_ok);
     // Both write durable save fields, so both need authed too: slot_ok alone is true offline.
     clear_starter_weapon_swap(authed, slot_ok);
     intro_chest_gate_.enforce_weapon_grants(state, authed, slot_ok);
