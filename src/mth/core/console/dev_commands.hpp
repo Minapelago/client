@@ -23,13 +23,14 @@ enum class CommandKind
     Ability,      // args: [name, on|off]
     Connect,      // args: [server, slot, (optional) password]
     Disconnect,
-    Deathlink, // args: [on|off]
-    LitLamps,  // args: [lamp indices 0..5 | off] (force Ossex fountain lamps lit; offline test)
-    SaveTest,  // args: dump|write|noflush|flush (save-takeover validation; dev only)
-    Trap,      // args: [modifier idx, (optional) seconds] (fire an AP trap by hand; offline test)
-    Switches,  // args: [] (log every rainbow switch in the live scene; #28 probe)
-    Ghost,     // args: [] (toggle the ghost echo of the local player; dev only)
-    BoneLabels // args: [on|off] (label each bone in the room with its location id; dev only)
+    Deathlink,  // args: [on|off]
+    LitLamps,   // args: [lamp indices 0..5 | off] (force Ossex fountain lamps lit; offline test)
+    SaveTest,   // args: dump|write|noflush|flush (save-takeover validation; dev only)
+    Trap,       // args: [modifier idx, (optional) seconds] (fire an AP trap by hand; offline test)
+    Switches,   // args: [] (log every rainbow switch in the live scene; #28 probe)
+    Ghost,      // args: [] (toggle the ghost echo of the local player; dev only)
+    BoneLabels, // args: [on|off] (label each bone in the room with its location id; dev only)
+    Ropes       // args: [on|off|list] (force rope shuffle on or off, over the seed; list logs this room's shuffled ropes)
 };
 
 struct ParsedCommand

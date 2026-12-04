@@ -44,6 +44,7 @@ constexpr VerbKind kVerbKinds[] = {
     {"switches", CommandKind::Switches},
     {"ghost", CommandKind::Ghost},
     {"bonelabels", CommandKind::BoneLabels},
+    {"ropes", CommandKind::Ropes},
 };
 
 CommandKind verb_to_kind(const std::string &lower)
