@@ -1,9 +1,5 @@
 #pragma once
 
-#include <algorithm>
-#include <cstddef>
-#include <vector>
-
 #include "mod/mod_api.hpp"
 #include "mth/core/game/game_layout.hpp"
 
@@ -22,14 +18,10 @@ class LadderDoorGate
     {
         if (!climb_blocked && !closed_)
             return;
-        void *world = mod::player_world();
-        doors_.assign(mod::world_entity_list(world, "WarpDoor", nullptr, 0), nullptr);
-        // The fill call re-counts; a spawn between the calls must not make us read past what was written.
-        const std::size_t n = std::min(doors_.size(), mod::world_entity_list(world, "WarpDoor", doors_.data(), doors_.size()));
-        for (std::size_t i = 0; i < n; ++i)
+        for (void *entry : mod::world_entities(mod::player_world(), "WarpDoor"))
         {
-            auto *door = static_cast<unsigned char *>(doors_[i]);
-            if (door == nullptr || *reinterpret_cast<const int *>(door + layout::kWarpDoorWarpTypeOff) != layout::kWarpTypeOntoRope)
+            auto *door = static_cast<unsigned char *>(entry);
+            if (*reinterpret_cast<const int *>(door + layout::kWarpDoorWarpTypeOff) != layout::kWarpTypeOntoRope)
                 continue;
             door[layout::kWarpDoorEnabledOff] = climb_blocked ? 0 : 1;
             closed_ = true;
@@ -44,7 +36,6 @@ class LadderDoorGate
     }
 
   private:
-    std::vector<void *> doors_; // scratch; no pointer is read across ticks
     bool closed_{false};
 };
 

@@ -431,7 +431,13 @@ class FakeGame
         mm.CarryManagerGetClosestCarryableObject = [](CarryManager *manager, MM_AABB, std::int32_t, float, std::int32_t *, std::uint64_t)
         { return reinterpret_cast<CarryableObject *>(manager); };
         mm.PlayerUpdateStats = [] {};
-        mm.WorldGetEntityList = [](World *, const char *, GameComponent **, std::size_t) { return std::size_t{1}; };
+        // Every list holds one entity; the world stands in for it.
+        mm.WorldGetEntityList = [](World *world, const char *, GameComponent **out, std::size_t cap)
+        {
+            if (out != nullptr && cap > 0)
+                out[0] = reinterpret_cast<GameComponent *>(world);
+            return std::size_t{1};
+        };
         mm.GetSymAddr = [](const char *name) { return static_cast<void *>(const_cast<char *>(name)); };
         mm.CheatManagerSetCheatApplied = [](std::int32_t cheat, bool active, std::uint32_t)
         {

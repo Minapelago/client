@@ -1,8 +1,5 @@
 #include "mth/features/rope_shuffle.hpp"
 
-#include <algorithm>
-#include <vector>
-
 #include "mod/mod_api.hpp"
 #include "mth/core/game/game_symbols.hpp"
 #include "pal/pal_layout.hpp"
@@ -39,14 +36,10 @@ void install_rope_shuffle_hook(RopeShuffle &ropes)
 
 void log_room_ropes()
 {
-    void *world = mod::player_world();
-    // The world's "Rope" list holds every live ClimbingRope. The fill call counts again, so the read is clamped to the first count.
-    std::vector<void *> ropes(mod::world_entity_list(world, "Rope", nullptr, 0), nullptr);
-    ropes.resize(std::min(ropes.size(), mod::world_entity_list(world, "Rope", ropes.data(), ropes.size())));
     int shown = 0;
-    for (void *rope : ropes)
+    for (void *rope : mod::world_entities(mod::player_world(), "Rope")) // the world's "Rope" list holds every live ClimbingRope
     {
-        const int index = rope != nullptr ? rope_index_for_key(component_name_key(rope)) : -1;
+        const int index = rope_index_for_key(component_name_key(rope));
         if (index < 0)
             continue;
         const bool enabled = pal::at<std::uint8_t>(rope, layout::kRopeEnabledOff) != 0;

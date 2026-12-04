@@ -1,5 +1,6 @@
 #include "mod/mod_api.hpp"
 
+#include <algorithm>
 #include <atomic>
 #include <cstddef>
 #include <cstring>
@@ -487,12 +488,26 @@ void *player_world()
     return static_cast<void *>(g_mod_api->PlayerGetWorld());
 }
 
-std::size_t world_entity_list(void *world, const char *list, void **out, std::size_t cap)
+std::vector<void *> world_entities(void *world, const char *list)
 {
     if (world == nullptr || list == nullptr || !has_appended(&MinaModAPI::WorldGetEntityList))
-        return 0;
-    // out may be null with cap 0: that is the sizing call.
-    return g_mod_api->WorldGetEntityList(static_cast<World *>(world), list, reinterpret_cast<GameComponent **>(out), cap);
+        return {};
+    // No room holds anywhere near this many of one type, so a larger count means the list is not what we think.
+    constexpr std::size_t kEntityListCap = 4096;
+    // The game returns the total count whatever the buffer size, so a null buffer sizes the read.
+    const std::size_t count = g_mod_api->WorldGetEntityList(static_cast<World *>(world), list, nullptr, 0);
+    if (count > kEntityListCap)
+    {
+        static bool logged = false; // game thread only
+        if (!std::exchange(logged, true))
+            pal::logf(pal::LogLevel::Warn, "mod_api: \"%s\" reported %zu entities; refusing to walk it", list, count);
+        return {};
+    }
+    std::vector<void *> out(count, nullptr);
+    // The fill call counts again, so the read is clamped to the first count in case something spawned in between.
+    out.resize(std::min(count, g_mod_api->WorldGetEntityList(static_cast<World *>(world), list, reinterpret_cast<GameComponent **>(out.data()), count)));
+    std::erase(out, nullptr);
+    return out;
 }
 
 bool entity_walk_api_available()

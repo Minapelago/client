@@ -106,37 +106,6 @@ void open_chain(void *base)
     pal::at<unsigned char>(base, mth::layout::kChainStatePendingOff) = 1;
 }
 
-// No room holds anywhere near this many of one type, so a larger count means the list is not what we think; walk nothing.
-constexpr std::size_t kEntityListCap = 4096;
-bool g_list_cap_logged = false;
-
-// Enumerates one of the world's per-type entity lists. The entries are the components themselves (the `this` each class's ::Update receives).
-void for_each_entity(void *world, const char *list, void (*fn)(void *))
-{
-    const std::size_t count = mod::world_entity_list(world, list, nullptr, 0);
-    if (count == 0)
-        return;
-    if (count > kEntityListCap)
-    {
-        if (!g_list_cap_logged)
-        {
-            g_list_cap_logged = true;
-            pal::logf(pal::LogLevel::Warn, "locks: \"%s\" reported %zu entities; refusing to walk it", list, count);
-        }
-        return;
-    }
-
-    static std::vector<void *> buf; // game-thread only; keeps its capacity between ticks
-    buf.assign(count, nullptr);
-    // The fill call re-counts, so take the smaller of the two: a spawn between the calls must not
-    // make us read past what was actually written.
-    const std::size_t got = mod::world_entity_list(world, list, buf.data(), buf.size());
-    const std::size_t n = got < count ? got : count;
-    for (std::size_t i = 0; i < n; ++i)
-        if (buf[i] != nullptr)
-            fn(buf[i]);
-}
-
 std::set<int> g_logged_chest_slots; // identity log dedup (game-thread only)
 
 // One MM_WeakPtr* per live Chest, never a raw Chest*: a chest can be freed between sweeps and only the weak pointer reports it. Game thread only.
@@ -236,8 +205,10 @@ void LockHooks::sweep()
     // No live player means no room to open anything in.
     if (void *world = mod::player_world(); world != nullptr)
     {
-        for_each_entity(world, "KeyBlock", &open_key_block);
-        for_each_entity(world, "KeyBlockChain", &open_chain);
+        for (void *block : mod::world_entities(world, "KeyBlock"))
+            open_key_block(block);
+        for (void *chain : mod::world_entities(world, "KeyBlockChain"))
+            open_chain(chain);
     }
 
     for (std::size_t i = 0; i < g_chests.size();)

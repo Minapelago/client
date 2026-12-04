@@ -51,7 +51,7 @@ const Entry kEntries[] = {
     {"PhysicsComponentGetAABB", true, [] { return mod::physics_get_aabb(kObject, g_box, false, 0u); }},
     {"CarryManagerGetClosestCarryableObject", true, [] { return mod::closest_carryable(kObject, g_box, 0, 1.0f, nullptr, 0u) != nullptr; }},
     {"PlayerUpdateStats", true, [] { return mod::player_update_stats(); }},
-    {"WorldGetEntityList", true, [] { return mod::world_entity_list(kObject, "KeyBlock", nullptr, 0) != 0; }},
+    {"WorldGetEntityList", true, [] { return !mod::world_entities(kObject, "KeyBlock").empty(); }},
     {"GetSymAddr", true, [] { return mod::sym_addr("s_rItems") != nullptr; }},
     {"CheatManagerActivateSaveCheats", true, [] { return mod::cheat_manager_activate_save_cheats(); }},
     {"CheatManagerSetCheatApplied", true, [] { return mod::cheat_manager_set_cheat_applied(0, true); }},
@@ -272,4 +272,24 @@ TEST_CASE("mod: DebugDraw and level_to_world fail closed without their entries",
     mod::set_api(nullptr);
     CHECK(mod::debug_draw("World") == nullptr);
     CHECK_FALSE(mod::level_to_world(10.0f, 20.0f, out));
+}
+
+TEST_CASE("mod: an entity list that grows between the count and the fill is read no further than the first count", "[mod][world]")
+{
+    mth::test::FakeGame game;
+    game.revision = kRevisionWithAppendedApi;
+    pal::set_game_text_range(kWholeAddressSpace);
+    static int a;
+    game.api.WorldGetEntityList = [](World *, const char *, GameComponent **out, std::size_t cap)
+    {
+        if (out == nullptr)
+            return std::size_t{2};
+        REQUIRE(cap == 2); // the buffer was sized by the first count
+        out[0] = reinterpret_cast<GameComponent *>(&a);
+        out[1] = nullptr; // an empty entry, which no caller wants
+        return std::size_t{3};
+    };
+
+    CHECK(mod::world_entities(kObject, "KeyBlock") == std::vector<void *>{&a});
+    CHECK(mod::world_entities(nullptr, "KeyBlock").empty());
 }

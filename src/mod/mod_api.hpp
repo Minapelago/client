@@ -236,12 +236,13 @@ int player_spark();
 void *player_world();
 
 // One of the world's per-type entity lists by game type name ("KeyBlock", "KeyBlockChain", ...); entries are the components, as a member detour's `this`.
-// Returns the total count even when the buffer is too small, so a null/0 call sizes it; 0 when the build lacks the entry. There is no "Chest" list.
-std::size_t world_entity_list(void *world, const char *list, void **out, std::size_t cap);
+// Null entries are left out. Empty for a null world, a build without the entry, or a count too large to be a real list (warned once). There is no
+// "Chest" list.
+std::vector<void *> world_entities(void *world, const char *list);
 
-// Scene-graph root and walk, for component types world_entity_list does not name (e.g. "TicketMachine"). entity_children returns direct children only, an
-// entity among them, so recurse on the ones component_isa reports as ycEntity; it returns the total count like world_entity_list. component_isa runs the
-// game's virtual Isa; ids are the hashlittle2 of the type name (mth::rtti). Too slow to walk every frame. false/null/0 when the build lacks the entries.
+// Scene-graph root and walk, for component types world_entities does not name (e.g. "TicketMachine"). entity_children returns direct children only, an
+// entity among them, so recurse on the ones component_isa reports as ycEntity; it returns the total count even when the buffer is too small. component_isa runs
+// the game's virtual Isa; ids are the hashlittle2 of the type name (mth::rtti). Too slow to walk every frame. false/null/0 when the build lacks the entries.
 bool entity_walk_api_available();
 void *world_game_root_entity(void *world);
 std::size_t entity_children(void *entity, void **out, std::size_t cap);
