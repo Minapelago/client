@@ -148,6 +148,18 @@ void App::set_ability_randomized(Ability a, bool on)
     pal::logf(pal::LogLevel::Info, "console: ability %d randomized %s", static_cast<int>(a), on ? "on" : "off");
 }
 
+void App::set_rope_shuffle(bool on)
+{
+    policy_.console_abilities = true;
+    hooks_->rope_shuffle_.set_console_shuffle(on);
+    pal::logf(pal::LogLevel::Info, "console: rope shuffle %s", on ? "on" : "off");
+}
+
+void App::log_room_ropes()
+{
+    mth::log_room_ropes();
+}
+
 void App::enable_deathlink(bool on)
 {
     link_->enable_deathlink(on);

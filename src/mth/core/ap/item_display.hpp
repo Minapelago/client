@@ -92,7 +92,7 @@ inline constexpr const char *kSidearmSheets[] = {
 }
 } // namespace display_detail
 
-// The game item type whose pickup sprite stands for one of this game's AP items, or -1 when it has none (abilities, stat caps, wallet, switches, traps).
+// The game item type whose pickup sprite stands for one of this game's AP items, or -1 when it has none (abilities, stat caps, wallet, switches, traps, ropes).
 [[nodiscard]] inline constexpr int display_item_type(std::int64_t ap_item)
 {
     if (is_vanilla_game_item(ap_item))

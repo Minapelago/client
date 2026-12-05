@@ -185,6 +185,8 @@ void DevConsole::run_input()
         println("          gate [enforce on|off]  (AP safety gate; enforced by default, blocks connecting when refused)");
         println("          savetest dump|write|noflush|flush  (save-takeover validation; dev only)");
         println("          switches [on|off]  (log this room's rainbow switches; on|off forces the AP drive, scratch saves only)");
+        println("          ropes on|off|list  (force rope shuffle on or off, over the seed; list logs this room's shuffled ropes; giveapitem drops a rope in "
+                "the loaded save, so use a scratch save)");
         println("          ghost  (toggle a ghost of yourself, sent through the AP server while connected; dev test)");
         println("          bonelabels on|off  (label each bone in this room with its AP location id; red = never a location, grey = checked)");
         break;
@@ -329,6 +331,14 @@ void DevConsole::run_input()
             app_.commands_.post([this] { app_.probe_switches(); });
         else
             app_.commands_.post([this, on = parse_on(cmd.args[0])] { app_.set_mirror_switch_override(on); });
+        break;
+    case CommandKind::Ropes:
+        if (cmd.args.empty())
+            println("usage: ropes on|off|list");
+        else if (cmd.args[0] == "list")
+            app_.commands_.post([this] { app_.log_room_ropes(); });
+        else
+            app_.commands_.post([this, on = parse_on(cmd.args[0])] { app_.set_rope_shuffle(on); });
         break;
     case CommandKind::Ghost:
         app_.commands_.post([this] { app_.toggle_ghost_echo(); });

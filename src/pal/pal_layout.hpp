@@ -28,6 +28,10 @@ inline constexpr std::ptrdiff_t kTrainAuthOwnerOff = 0x40;
 // Linux reads true-base+0x160.
 inline constexpr std::ptrdiff_t kTitleSecondaryBaseAdjust = 0x38;
 
+// ClimbingRope::UpdateState is compiled against the state-machine base at rope+0x170 and has no thunk in front of it, so the detour's `this` is that
+// base. The function recovers the rope itself with `lea r13,[rcx-170h]`.
+inline constexpr std::ptrdiff_t kRopeStateMachineBaseAdjust = 0x170;
+
 // ShopMenu::SetupBoxes' always-shown train-line test. MSVC expands the mask into
 // `cmp r8d,{0x5e,0x5f,0x63}; je shown`; the 0x63 (line 99, Coltrane Peak) compare makes its box
 // selectable regardless of ticket. The patch turns that immediate into 0xff, an impossible itemType, so
@@ -61,6 +65,9 @@ inline constexpr std::ptrdiff_t kTrainAuthOwnerOff = 0x1b0; // this + 0x1b0 -> m
 
 // The UpdateState detour receives the TitleScreen base itself.
 inline constexpr std::ptrdiff_t kTitleSecondaryBaseAdjust = 0x0;
+
+// The symbol is the body that takes the rope itself. The state machine reaches it through a thunk that subtracts 0x170 first.
+inline constexpr std::ptrdiff_t kRopeStateMachineBaseAdjust = 0x0;
 
 // ShopMenu::SetupBoxes' hardcoded always-shown train-line mask. The menu shows a ticket box when its
 // itemType is in a hardcoded set (mask 0x23 = lines 94/95/99) or its SaveSlot+0x1e0 bit is set, which
