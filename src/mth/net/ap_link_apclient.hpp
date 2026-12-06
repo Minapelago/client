@@ -65,11 +65,8 @@ class ApLink final : public mth::IApLink
 
     std::atomic<bool> running_{true};
     std::atomic<bool> connected_{false};
-    // Effective deathlink = slot_deathlink_ && !force_off_, cached in deathlink_ for the send/receive/tag paths. force_off_ is the sticky console opt-out
-    // (survives reconnect); slot_deathlink_ keeps slot_data "death_link" so clearing the opt-out defers to it.
+    // Gates the send, receive and tag paths. slot_data "death_link" sets it on every connect and enable_deathlink() overrides it until the next one.
     std::atomic<bool> deathlink_{false};
-    std::atomic<bool> force_off_{false};
-    std::atomic<bool> slot_deathlink_{false};
     std::mutex cmd_mutex_;
     std::queue<std::function<void()>> commands_;
     std::mutex event_mutex_;

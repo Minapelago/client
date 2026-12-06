@@ -132,17 +132,14 @@ void ApLink::set_goal()
 
 void ApLink::enable_deathlink(bool on)
 {
-    // Opt-out only: 'off' is a sticky force-off and 'on' defers back to slot_data, so the console cannot enable deathlink beyond the seed.
-    force_off_.store(!on);
-    const bool effective = slot_deathlink_.load() && !force_off_.load();
-    deathlink_.store(effective);
+    deathlink_.store(on);
     enqueue(
-        [this, effective]
+        [this, on]
         {
             if (!client_)
                 return;
             std::list<std::string> tags;
-            if (effective)
+            if (on)
                 tags.push_back("DeathLink");
             client_->ConnectUpdate(false, kItemHandling, true, tags);
         });
@@ -379,9 +376,6 @@ void ApLink::setup_handlers(const std::string &slot, const std::string &password
                 return;
             }
             connect_deadline_.reset();
-            // slot_data "death_link" sets the default; a sticky client-side force-off (console) still wins.
-            slot_deathlink_.store(config.deathlink);
-            config.deathlink = config.deathlink && !force_off_.load();
             deathlink_.store(config.deathlink);
             std::list<std::string> tags;
             if (config.deathlink)

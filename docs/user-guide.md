@@ -61,7 +61,7 @@ Press **F1** to open an in-game console that mirrors the mod's log and takes typ
 | `connect <server> <slot> [pw]` | Connect to an Archipelago server.   |
 | `disconnect`                   | Disconnect from the server.         |
 
-`help` also lists diagnostic commands (`gate`, `deathlink`, `giveapitem`, `removelock`, `caps`, `ability`, `modifier`, `modifiers`, `litlamps`, `savetest`, `bonelabels`) used for testing. Normal play needs none of them.
+`help` also lists diagnostic commands (`gate`, `giveapitem`, `removelock`, `caps`, `ability`, `modifier`, `modifiers`, `litlamps`, `savetest`, `bonelabels`) used for testing. Normal play needs none of them.
 
 ## Features
 
@@ -93,7 +93,7 @@ This game's own traps look like a Bonestone with a black band, and their chest h
 
 ### Deathlink
 
-Supported, and also gated by your YAML options. Toggle it at runtime with the console `deathlink on|off` command.
+Supported. Your YAML options set it on every connect, and the Settings section of the login window (**F2**) can turn it and Merciless Death Link on or off until the next connect.
 
 ## Troubleshooting
 

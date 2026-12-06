@@ -23,7 +23,6 @@ enum class CommandKind
     Ability,      // args: [name, on|off]
     Connect,      // args: [server, slot, (optional) password]
     Disconnect,
-    Deathlink,  // args: [on|off]
     LitLamps,   // args: [lamp indices 0..5 | off] (force Ossex fountain lamps lit; offline test)
     SaveTest,   // args: dump|write|noflush|flush (save-takeover validation; dev only)
     Trap,       // args: [modifier idx, (optional) seconds] (fire an AP trap by hand; offline test)

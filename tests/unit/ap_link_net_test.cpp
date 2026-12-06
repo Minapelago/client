@@ -328,6 +328,28 @@ TEST_CASE("ApLink: our own deathlink echo is dropped and another player's death 
     REQUIRE(deaths[0]->cause == "Other fell");
 }
 
+TEST_CASE("ApLink: enable_deathlink overrides slot_data until the next connect", "[net][ap_link]")
+{
+    LinkFixture f;
+    f.server.reply_to("Connect", {connected(1, {{"death_link", false}})});
+    f.connect();
+    f.wait_for<mth::ApConnected>("ApConnected");
+    f.wait_for_sent("ConnectUpdate");
+    REQUIRE(f.server.received("ConnectUpdate").back().at("tags") == json::array());
+
+    f.link.enable_deathlink(true);
+    f.wait_for_sent("ConnectUpdate", 2);
+    REQUIRE(f.server.received("ConnectUpdate").back().at("tags") == json::array({"DeathLink"}));
+    f.server.push(death_bounce("Other"));
+    f.wait_for<mth::ApDeathReceived>("a death while switched on");
+
+    f.server.reply_to("Connect", {connected(1, {{"death_link", false}})});
+    f.connect();
+    f.wait_for<mth::ApConnected>("the second ApConnected", 2);
+    f.wait_for_sent("ConnectUpdate", 3);
+    REQUIRE(f.server.received("ConnectUpdate").back().at("tags") == json::array());
+}
+
 TEST_CASE("ApLink: LocationChecks and the goal StatusUpdate reach the server as sent", "[net][ap_link]")
 {
     LinkFixture f;

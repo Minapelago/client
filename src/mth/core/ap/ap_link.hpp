@@ -32,7 +32,7 @@ class IApLink
     virtual void scout_locations(const std::vector<std::int64_t> &location_ids, bool create_hints) = 0;
     virtual void set_goal() = 0;
 
-    virtual void enable_deathlink(bool on) = 0; // tag the connection; call before connect()
+    virtual void enable_deathlink(bool on) = 0; // overrides slot_data "death_link" until the next connect
     // `detail` is the predicate only; the implementation prefixes our slot name.
     virtual void send_death(const std::string &detail) = 0;
 

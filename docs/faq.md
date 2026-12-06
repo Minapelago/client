@@ -111,7 +111,7 @@ Chests, trinket boxes, kears, shops, health upgrade roses, weapons, and more on 
 
 ### How do I turn death link on or off?
 
-It follows your YAML, and you can flip it at runtime with `deathlink on` or `deathlink off` in the **F1** console.
+It starts from your YAML on every connect. To change it for the current connection, press **F2** and use the **Death Link** checkbox under Settings in the login window. The next connect goes back to the YAML's value.
 
 ### What is the goal?
 
@@ -131,7 +131,7 @@ The client sends standard Archipelago location and item events, so any tracker t
 
 ### What sends deathlinks?
 
-By default, a deathlink is sent when you die with no sparks, i.e. a "Sparkless Demise". Dying with an active spark does not send a deathlink. With the Merciless Death Link option on, every death sends one, sparks or not. Being saved by a Proto Spark never sends a deathlink.
+By default, a deathlink is sent when you die with no sparks, i.e. a "Sparkless Demise". Dying with an active spark does not send a deathlink. With the Merciless Death Link option on, or **Merciless Death Link** ticked in the login window, every death sends one, sparks or not. Being saved by a Proto Spark never sends a deathlink.
 
 ### How do I get back to Ossex / get to Loner's Landing?
 
