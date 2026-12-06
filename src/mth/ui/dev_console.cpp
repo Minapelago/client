@@ -180,7 +180,6 @@ void DevConsole::run_input()
         println("          trap <idx> [seconds]    fire an AP trap by hand (offline test)");
         println("          caps <attack> <defense> <sidearm>  (per-stat level cap-ups; 0 = frozen)");
         println("          ability <name> on|off  (names: burrow swim rope puff spring carry train)");
-        println("          deathlink on|off  (enable/disable deathlink, must also be enabled in yaml)");
         println("          litlamps <0..5 ...>|off  (force Ossex fountain lamps lit; offline test)");
         println("          gate [enforce on|off]  (AP safety gate; enforced by default, blocks connecting when refused)");
         println("          savetest dump|write|noflush|flush  (save-takeover validation; dev only)");
@@ -303,12 +302,6 @@ void DevConsole::run_input()
     case CommandKind::Disconnect:
         app_.disconnect();
         println("disconnect requested");
-        break;
-    case CommandKind::Deathlink:
-        if (cmd.args.empty())
-            println("usage: deathlink on|off");
-        else
-            app_.commands_.post([this, on = parse_on(cmd.args[0])] { app_.enable_deathlink(on); });
         break;
     case CommandKind::LitLamps:
     {

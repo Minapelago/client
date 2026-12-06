@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -48,6 +49,13 @@ struct SavedLogin
     std::string slot;
 };
 
+// Settings the login window edits. slot_data sets them on every connect and the window overrides them until the next one.
+struct ClientSettings
+{
+    bool deathlink{false};
+    bool merciless_deathlink{false}; // every death bounces, not just a sparkless one
+};
+
 // Composition root. Logger and hook engine are PAL globals; App owns everything else.
 class App
 {
@@ -71,6 +79,9 @@ class App
     void disconnect();
     [[nodiscard]] ConnectionStatus connection_status() const;
     [[nodiscard]] SavedLogin saved_login() const;
+    [[nodiscard]] ClientSettings client_settings() const;
+    void set_deathlink(bool on);
+    void set_merciless_deathlink(bool on);
 
     // Console-only commands. Game thread: the console posts them to commands_.
     [[nodiscard]] std::vector<std::string> status_lines() const;
@@ -81,7 +92,6 @@ class App
     void lock_modifiers(bool armed);                               // arm/disarm gameplay-modifier lockdown
     void set_stat_caps(int attack, int defense, int sidearm);      // force per-stat level caps (offline test)
     void set_ability_randomized(Ability ability, bool randomized); // offline test: mark randomized + arm enforcement
-    void enable_deathlink(bool on);                                // enable/disable deathlink
     void set_lit_lamps(std::uint32_t lamp_mask);                   // offline test: force Ossex fountain lamps lit (bit i = lamp i)
     void save_test(const std::string &op);                         // save-takeover validation; dev only
     // offline test: arm one AP trap; seconds <= 0 uses the trap table's duration. The outcome goes to the log.
@@ -164,6 +174,9 @@ class App
     LoginPrefs login_prefs_;
     std::string pending_server_;
     std::string pending_slot_;
+    // ClientSettings, written by the game thread on connect and by the render thread from the login window.
+    std::atomic<bool> deathlink_{false};
+    std::atomic<bool> merciless_deathlink_{false};
     std::unique_ptr<OverlayRoot> overlay_root_;
 };
 

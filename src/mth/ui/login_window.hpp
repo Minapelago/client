@@ -7,8 +7,8 @@ namespace mth
 
 class App;
 
-// Dedicated AP connect window: Server/Slot/Password fields and a Connect<->Disconnect
-// button. Reads connection truth from App each frame; owns no connection state.
+// Dedicated AP connect window: Server/Slot/Password fields, a Connect<->Disconnect button
+// and the client settings. Reads connection and settings truth from App each frame; owns neither.
 class LoginWindow
 {
   public:

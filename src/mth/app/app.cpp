@@ -139,8 +139,16 @@ App::App() : bundle_store_(mod_save_dir(), {pal::log_dir(), mod_save_dir()}), lo
         },
         // on_session_end: a different (seed, slot) authenticated. It arrives ahead of that connection's ApConnected, the safe point to drop the old session.
         [this] { clear_session_state(); },
-        // on_event: ghost players follow connects, disconnects and datastore replies.
-        [this](const ApEvent &ev) { hooks_->ghost_players_.on_ap_event(ev); });
+        // on_event: ghost players follow connects, disconnects and datastore replies, and a connect loads the seed's client settings.
+        [this](const ApEvent &ev)
+        {
+            hooks_->ghost_players_.on_ap_event(ev);
+            if (const auto *c = std::get_if<ApConnected>(&ev))
+            {
+                deathlink_.store(c->config.deathlink);
+                merciless_deathlink_.store(c->config.merciless_deathlink);
+            }
+        });
     area_reporter_ = std::make_unique<AreaReporter>(*link_);
     rando_ = std::make_unique<RandoBridge>(*link_, state_);
     granter_.emplace([this](int loc) { return rando_->is_ap_location(loc); }, [this](int loc) { rando_->on_location_collected(loc); });
@@ -189,6 +197,7 @@ void App::drive_tick()
         screen = screen_id;
     coordinator_->tick();
     area_reporter_->tick(state_.authenticated(), screen);
+    hooks_->death_hooks_.set_merciless(merciless_deathlink_.load());
     hooks_->tick(state_, policy_, session_ ? session_->save.game_slot() : -1);
     tick_upgrades(upgrades_, state_);
     // Vials sit outside the dirty gate: the game re-seeds their bitfield mid-run, so the AP count is re-asserted every tick (#171).
@@ -344,6 +353,24 @@ void App::disconnect()
 {
     // Render thread. The game-thread-only connection_ is reset in on_session_reset (see ctor).
     link_->disconnect();
+}
+
+ClientSettings App::client_settings() const
+{
+    return ClientSettings{deathlink_.load(), merciless_deathlink_.load()};
+}
+
+void App::set_deathlink(bool on)
+{
+    deathlink_.store(on);
+    link_->enable_deathlink(on);
+    pal::logf(pal::LogLevel::Info, "settings: deathlink %s", on ? "on" : "off");
+}
+
+void App::set_merciless_deathlink(bool on)
+{
+    merciless_deathlink_.store(on);
+    pal::logf(pal::LogLevel::Info, "settings: merciless deathlink %s", on ? "on" : "off");
 }
 
 ConnectionStatus App::connection_status() const

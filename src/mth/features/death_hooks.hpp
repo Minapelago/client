@@ -31,7 +31,7 @@ class DeathHooks
     void poll();  // game-thread, per-tick: detect a fresh local death edge and broadcast it
     void kill();  // game-thread: apply an inbound death, or latch it for retry if it cannot land yet
     void reset(); // drop the latched inbound and held outbound deaths of the ending session
-    // slot_data "merciless_deathlink": broadcast deaths with sparks banked too. A Proto Spark save still never reaches the death screen, so it stays quiet.
+    // The merciless deathlink setting: broadcast deaths with sparks banked too. A Proto Spark save still never reaches the death screen, so it stays quiet.
     void set_merciless(bool on)
     {
         merciless_ = on;

@@ -160,12 +160,6 @@ void App::log_room_ropes()
     mth::log_room_ropes();
 }
 
-void App::enable_deathlink(bool on)
-{
-    link_->enable_deathlink(on);
-    pal::logf(pal::LogLevel::Info, "console: deathlink %s", on ? "enabled" : "disabled");
-}
-
 void App::set_lit_lamps(std::uint32_t lamp_mask)
 {
     set_fountain_console_mask(lamp_mask);

@@ -78,6 +78,19 @@ void LoginWindow::draw(bool login_open)
     if (gate_blocks)
         ImGui::TextColored(ImVec4(1.0f, 0.4f, 0.4f, 1.0f), "Archipelago disabled: %s", gate.reason.c_str());
 
+    ImGui::SeparatorText("Settings");
+    // slot_data overwrites these on connect, so a choice made while disconnected would not stick.
+    ImGui::BeginDisabled(status.phase != ConnectionPhase::Connected);
+    ClientSettings settings = app_.client_settings();
+    if (ImGui::Checkbox("Death Link", &settings.deathlink))
+        app_.set_deathlink(settings.deathlink);
+    ImGui::BeginDisabled(!settings.deathlink);
+    if (ImGui::Checkbox("Merciless Death Link", &settings.merciless_deathlink))
+        app_.set_merciless_deathlink(settings.merciless_deathlink);
+    ImGui::EndDisabled();
+    ImGui::EndDisabled();
+    ImGui::TextDisabled("Each connect resets these to your YAML's values.");
+
     ImGui::End();
 }
 

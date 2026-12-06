@@ -42,7 +42,6 @@ constexpr VerbRow kVerbs[] = {
     {"ability", CommandKind::Ability},
     {"connect", CommandKind::Connect},
     {"disconnect", CommandKind::Disconnect},
-    {"deathlink", CommandKind::Deathlink},
     {"litlamps", CommandKind::LitLamps},
     {"savetest", CommandKind::SaveTest},
     {"trap", CommandKind::Trap},

@@ -69,7 +69,7 @@ struct ApConnected
     int player_slot{-1};
     std::vector<std::int64_t> checked_locations;
     std::vector<std::int64_t> missing_locations;
-    SlotDataConfig config{}; // everything read out of slot_data (deathlink already force-off adjusted)
+    SlotDataConfig config{}; // everything read out of slot_data
     int team{-1};
     std::vector<int> mina_slots; // other slots on our team playing this game
 };
