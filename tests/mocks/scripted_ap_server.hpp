@@ -16,7 +16,7 @@
 namespace mth::test
 {
 
-// Plain-ws Archipelago server on 127.0.0.1 with an OS-chosen port. Sends RoomInfo on open, answers GetDataPackage with an empty package, answers any
+// Plain-ws Archipelago server on 127.0.0.1 with an OS-chosen port. Sends RoomInfo on open, answers GetDataPackage with set_data_package's games, answers any
 // other client command from a per-command queue of scripted packets, and records every command it receives.
 class ScriptedApServer
 {
@@ -57,6 +57,13 @@ class ScriptedApServer
     {
         std::lock_guard<std::mutex> lk(mu_);
         seed_ = std::move(seed);
+    }
+
+    // The data package's "games" object, served to the next connection. Empty by default.
+    void set_data_package(json games)
+    {
+        std::lock_guard<std::mutex> lk(mu_);
+        games_ = std::move(games);
     }
 
     // The next time the client sends `cmd`, `commands` go back together in one packet, as the real server sends Connected and ReceivedItems.
@@ -108,14 +115,17 @@ class ScriptedApServer
     void on_open(websocketpp::connection_hdl hdl)
     {
         std::string seed;
+        json games = json::array();
         {
             std::lock_guard<std::mutex> lk(mu_);
             current_ = hdl;
             seed = seed_;
+            for (const auto &game : games_.items())
+                games.push_back(game.key());
         }
         const json version = {{"major", 0}, {"minor", 6}, {"build", 7}, {"class", "Version"}};
-        const json room_info = {{"cmd", "RoomInfo"}, {"time", 0.0},           {"version", version}, {"generator_version", version},
-                                {"seed_name", seed}, {"games", json::array()}};
+        const json room_info = {{"cmd", "RoomInfo"}, {"time", 0.0},   {"version", version}, {"generator_version", version},
+                                {"seed_name", seed}, {"games", games}};
         send(hdl, json::array({room_info}));
     }
 
@@ -128,9 +138,11 @@ class ScriptedApServer
         {
             const std::string cmd = command.value("cmd", "");
             json reply = json::array();
+            json games;
             {
                 std::lock_guard<std::mutex> lk(mu_);
                 received_.push_back(command);
+                games = games_;
                 if (auto it = replies_.find(cmd); it != replies_.end() && !it->second.empty())
                 {
                     for (json &c : it->second.front())
@@ -139,7 +151,7 @@ class ScriptedApServer
                 }
             }
             if (cmd == "GetDataPackage")
-                reply.push_back({{"cmd", "DataPackage"}, {"data", {{"games", json::object()}}}});
+                reply.push_back({{"cmd", "DataPackage"}, {"data", {{"games", games}}}});
             if (!reply.empty())
                 send(hdl, reply);
         }
@@ -149,6 +161,7 @@ class ScriptedApServer
     std::uint16_t port_{0};
     mutable std::mutex mu_;
     std::string seed_{"seed-a"};                                   // guarded by mu_
+    json games_ = json::object();                                  // guarded by mu_
     std::map<std::string, std::deque<std::vector<json>>> replies_; // guarded by mu_
     std::vector<json> received_;                                   // guarded by mu_
     websocketpp::connection_hdl current_;                          // guarded by mu_

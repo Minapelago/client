@@ -440,10 +440,14 @@ TEST_CASE("ApLink: Connected names the other Mina slots on our team, and SetRepl
     REQUIRE(stored[2]->value == 65539);
 }
 
-TEST_CASE("ApLink: a scout asks for hints only when told to, and its reply carries item, receiver and flags", "[net][ap_link][scout]")
+TEST_CASE("ApLink: a scout asks for hints only when told to, and its reply carries item, receiver, flags and location name", "[net][ap_link][scout]")
 {
     LinkFixture f;
-    f.server.reply_to("Connect", {connected(3, {}, {}, {6, 7})});
+    f.server.set_data_package(
+        {{"Mina The Hollower", {{"item_name_to_id", {{"Burrow", 3001}}}, {"location_name_to_id", {{"Ossex: Sewer Chest", 6}, {"Bayou: Frog Bone", 7}}}}}});
+    json hello = connected(3, {}, {}, {6, 7});
+    hello["slot_info"] = {{"3", {{"name", "Mina"}, {"game", "Mina The Hollower"}, {"type", 1}, {"group_members", json::array()}}}};
+    f.server.reply_to("Connect", {hello});
     f.server.reply_to(
         "LocationScouts",
         {{{"cmd", "LocationInfo"},
@@ -458,8 +462,8 @@ TEST_CASE("ApLink: a scout asks for hints only when told to, and its reply carri
 
     REQUIRE(info.our_slot == 3);
     REQUIRE(info.items.size() == 2);
-    REQUIRE(info.location_names.contains(6));
-    REQUIRE(info.location_names.contains(7));
+    REQUIRE(info.location_names.at(6) == "Ossex: Sewer Chest");
+    REQUIRE(info.location_names.at(7) == "Bayou: Frog Bone");
     REQUIRE(info.items[0].location == 6);
     REQUIRE(info.items[0].item == 3001);
     REQUIRE(info.items[0].player == 3);
@@ -468,7 +472,7 @@ TEST_CASE("ApLink: a scout asks for hints only when told to, and its reply carri
     // Each receiver and each item it gets is named.
     REQUIRE(info.players.at(3).alias == "Mina");
     REQUIRE(info.players.contains(4));
-    REQUIRE(info.item_names.contains({3, 3001}));
+    REQUIRE(info.item_names.at({3, 3001}) == "Burrow");
     REQUIRE(info.item_names.contains({4, 77}));
 
     f.link.scout_locations({6}, true);

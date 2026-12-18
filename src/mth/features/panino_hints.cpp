@@ -60,7 +60,6 @@ constexpr unsigned kOpenShopEvent = 0x1e;
 
 // Copy of Panino's ShopDef pointing at g_rows. His own def keeps the vanilla list, which UpdateShopItems goes on rebuilding.
 alignas(16) unsigned char g_def[kShopDefSize];
-bool g_def_built = false;
 bool g_just_opened = false; // the next SetCursor moves the cursor off Exit
 
 std::uintptr_t (*g_orig_on_npc_event)(void *, unsigned, void *) = nullptr;
@@ -85,12 +84,11 @@ std::uintptr_t repl_on_npc_event(void *self, unsigned event, void *info)
     pal::at<std::uint64_t>(g_def, kShopDefItemsOff + 0x10) = 0;
     // The rows share an item type, and OpenShop stacks those into one box without this bit.
     pal::at<std::uint32_t>(g_def, mth::kShopFlagsOff) |= mth::kShopNeverStackBit;
-    g_def_built = true;
     g_just_opened = true;
     def = g_def;
 
     // Opening the board is what tells the server, so a hint reaches trackers only after the player has talked to him.
-    mth::announce_hint_board(*g_rando->save_state(), *g_scouts, *g_link);
+    mth::announce_hint_board(*g_rando->save_state(), *g_state, *g_scouts, *g_link);
     return r;
 }
 
@@ -102,7 +100,7 @@ constexpr std::ptrdiff_t kStringCapacityOff = 0x20;
 void (*g_orig_replace_text)(void *, const char *, int) = nullptr;
 
 // DialogueManager::ReplaceText(ycString &text, const char *key, int) runs once per queued line, after the printf pass and before the line's text
-// component is built. The line is rewritten in place, which the 256-byte inline buffer of the caller's string always has room for.
+// component is built. The line is rewritten in place when the string's capacity holds it, and left vanilla otherwise.
 void repl_replace_text(void *text, const char *key, int arg)
 {
     if (key != nullptr && text != nullptr && mth::panino_hints_active())
@@ -145,18 +143,19 @@ void PaninoHints::tick()
         return;
     ticks_ = 0;
     if (panino_hints_active())
-        update_hint_board(*g_rando->save_state(), *g_state, *g_scouts, *g_link);
+        update_hint_board(*g_rando->save_state(), *g_state);
 }
 
 bool panino_hints_active()
 {
-    return g_hooked && g_state->phase() == ConnectionPhase::Connected && g_rando->save_state() != nullptr;
+    return g_state != nullptr && hint_board_active(g_hooked, g_state->phase() == ConnectionPhase::Connected, g_rando->save_state() != nullptr);
 }
 
 bool panino_hints_in_stock(const void *shop_def)
 {
-    if (g_def_built && shop_def == g_def)
+    if (shop_def == g_def)
         return true;
+    // The save thread reaches this detour too, and the session state below belongs to the game thread.
     if (shop_def == nullptr || !mod::on_game_thread() || !panino_hints_active())
         return false;
     const char *name = pal::at<const char *>(shop_def, kShopDefNameOff);
@@ -165,7 +164,7 @@ bool panino_hints_in_stock(const void *shop_def)
 
 bool panino_hints_set_text(void *shop_menu)
 {
-    if (!g_def_built || shop_menu == nullptr || pal::at<void *>(shop_menu, kShopMenuDefOff) != g_def)
+    if (shop_menu == nullptr || pal::at<void *>(shop_menu, kShopMenuDefOff) != g_def)
         return false;
     if (std::exchange(g_just_opened, false))
         shop_set_cursor(shop_menu, 0); // OpenShop starts on Exit, the only stocked row

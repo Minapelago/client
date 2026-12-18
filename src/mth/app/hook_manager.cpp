@@ -4,6 +4,7 @@
 
 #include "mth/core/ap/ap_ids.hpp"
 #include "mth/core/ap/ap_state.hpp"
+#include "mth/core/ap/hint_board.hpp"
 #include "mth/core/ap/rando_bridge.hpp"
 #include "mth/core/rules/session_policy.hpp"
 #include "mth/features/ability_hooks.hpp"
@@ -35,8 +36,8 @@ HookManager::HookManager(RandoBridge &rando, ScoutStore &scout, ApState &state, 
                          std::function<void(const std::string &)> send_death, std::function<void *()> get_player)
     : rando_(rando), get_player_(get_player), location_hooks_(rando, &scout), boss_tracker_(rando), goal_tracker_(rando),
       death_hooks_(std::move(send_death), std::move(get_player)), ability_hooks_([&state](std::int64_t id) { return state.has_received(id); }),
-      // The call arms the lockout for Pawnty even while the hint board keeps Panino open.
-      sewer_cat_gate_([this, &state] { return vendor_locked(state) && !panino_hints_active(); }),
+      // vendor_locked runs first so the lockout arms for Pawnty while the hint board keeps Panino open.
+      sewer_cat_gate_([this, &state] { return fetch_vendor_closed(vendor_locked(state), panino_hints_active()); }),
       // Save load is the vendor lockout's only reset point. Every save load and new file replaces the active SaveSlot and then calls ActivateSaveSlot(true),
       // including the in-place new-file start that destroys no World, so the collected bits are re-armed here. The members it touches are declared earlier
       // and outlive the hook.
@@ -58,9 +59,8 @@ HookManager::HookManager(RandoBridge &rando, ScoutStore &scout, ApState &state, 
     location_hooks_.set_player_getter(get_player_); // kear key edits mirror Player+0x11b0 (#130)
 }
 
-// Pawnty and Panino sell outside AP logic, so they stay shut for the rest of the save once a session is seen. Panino reopens as the hint board
-// while connected. SewerCatGate::tick calls this every drain,
-// which also arms the latch for Pawnty before the player reaches him.
+// Pawnty and Panino sell outside AP logic, so they stay shut for the rest of the save once a session is seen, except that Panino shows the hint
+// board while connected. SewerCatGate::tick calls this every drain, which also arms the latch for Pawnty before the player reaches him.
 bool HookManager::vendor_locked(const ApState &state)
 {
     if (state.phase() == ConnectionPhase::Connected)

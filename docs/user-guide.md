@@ -67,7 +67,7 @@ Press **F1** to open an in-game console that mirrors the mod's log and takes typ
 
 ### Locations
 
-Chests, Trinket Boxes, Kears, Legovitch's Arms, the Trinket Bazaar, Panino's Trinket Stand, The Emporium, Kear Institute Kears, Knitts's Atelier, Poppit's Shops, Belvedere's Shop, Pinky's Parlor, the Swamp Shack, the Madd House, the Crow Town Shop, the Tent Vendor, Rupert, Tupert, Health Upgrade Roses, and Weapons (except the starting weapon chest in the ship's hold), plus the starting item set.
+Chests, Trinket Boxes, Kears, Legovitch's Arms, the Trinket Bazaar, The Emporium, Kear Institute Kears, Knitts's Atelier, Poppit's Shops, Belvedere's Shop, Pinky's Parlor, the Swamp Shack, the Madd House, the Crow Town Shop, the Tent Vendor, Rupert, Tupert, Health Upgrade Roses, and Weapons (except the starting weapon chest in the ship's hold), plus the starting item set.
 
 ### Items
 

@@ -84,11 +84,11 @@ TEST_CASE("hint_board: an unlocked hint takes an unchecked, unused location and 
     mth::ApSaveState save = detached();
 
     check_up_to(save, 9);
-    mth::update_hint_board(save, state, scouts, link);
+    mth::update_hint_board(save, state);
     REQUIRE(save.hints().empty());
 
     check_up_to(save, 10);
-    mth::update_hint_board(save, state, scouts, link);
+    mth::update_hint_board(save, state);
     REQUIRE(save.hints().size() == 1);
     const int first = save.hints()[0];
     REQUIRE_FALSE(save.is_checked(first));
@@ -99,7 +99,7 @@ TEST_CASE("hint_board: an unlocked hint takes an unchecked, unused location and 
     // Finding the hinted location and unlocking two more leaves the first hint alone.
     save.mark_checked(first);
     check_up_to(save, 30);
-    mth::update_hint_board(save, state, scouts, link);
+    mth::update_hint_board(save, state);
     REQUIRE(save.hints().size() == 3);
     REQUIRE(save.hints()[0] == first);
     REQUIRE(std::set<int>(save.hints().begin(), save.hints().end()).size() == 3);
@@ -110,7 +110,7 @@ TEST_CASE("hint_board: an unlocked hint takes an unchecked, unused location and 
     mth::ApSaveState reloaded = detached();
     reloaded.deserialize(save.serialize());
     REQUIRE(reloaded.hints() == save.hints());
-    mth::update_hint_board(reloaded, state, scouts, link);
+    mth::update_hint_board(reloaded, state);
     REQUIRE(reloaded.hints() == save.hints());
 }
 
@@ -123,14 +123,14 @@ TEST_CASE("hint_board: a hint with no unchecked location left stays without one"
     mth::ApSaveState save = detached();
 
     save.mark_checked(1);
-    mth::update_hint_board(save, state, scouts, link);
+    mth::update_hint_board(save, state);
     // Three hints are unlocked and two locations are unchecked.
     REQUIRE(save.hints().size() == 2);
     REQUIRE(mth::hint_board_row(2, save, state, scouts).name == "No hint");
     REQUIRE(mth::hint_board_row(3, save, state, scouts).name == "Locked");
 }
 
-TEST_CASE("hint_board: unlocking scouts quietly and opening the board hints each unlocked location once", "[mth][hints]")
+TEST_CASE("hint_board: unlocking tells the server nothing, and opening the board hints each unlocked location once", "[mth][hints]")
 {
     mth::test::FakeApLink link;
     mth::ApState state;
@@ -139,24 +139,98 @@ TEST_CASE("hint_board: unlocking scouts quietly and opening the board hints each
     mth::ApSaveState save = detached();
 
     check_up_to(save, 20);
-    mth::update_hint_board(save, state, scouts, link);
-    mth::update_hint_board(save, state, scouts, link);
+    mth::update_hint_board(save, state);
     REQUIRE(save.hints().size() == 2);
     const std::vector<std::int64_t> board(save.hints().begin(), save.hints().end());
-    REQUIRE(link.scouted_locations == board);
-    REQUIRE(link.hinted_locations.empty());
+    REQUIRE(link.scouted_locations.empty());
 
-    mth::announce_hint_board(save, scouts, link);
+    mth::announce_hint_board(save, state, scouts, link);
     REQUIRE(link.hinted_locations == board);
-    mth::announce_hint_board(save, scouts, link);
+    mth::announce_hint_board(save, state, scouts, link);
     REQUIRE(link.hinted_locations == board);
 
-    // A new connection asks again; the server drops hints it already has.
+    // A new connection hints the same locations again; the server drops hints it already has.
     scouts.forget_hints();
-    mth::update_hint_board(save, state, scouts, link);
-    mth::announce_hint_board(save, scouts, link);
-    REQUIRE(link.hinted_locations.size() == 4);
-    REQUIRE(link.scouted_locations.size() == 8);
+    link.hinted_locations.clear();
+    mth::announce_hint_board(save, state, scouts, link);
+    REQUIRE(link.hinted_locations == board);
+}
+
+TEST_CASE("hint_board: the connect scout of the board asks for names without hinting", "[mth][hints]")
+{
+    mth::test::FakeApLink link;
+    mth::ApState state;
+    connect_with(state, 100);
+    mth::ApSaveState save = detached();
+
+    mth::scout_hint_board(save, state, link);
+    REQUIRE(link.scouted_locations.empty());
+
+    check_up_to(save, 20);
+    mth::update_hint_board(save, state);
+    save.mark_checked(save.hints()[0]);
+    mth::scout_hint_board(save, state, link);
+    REQUIRE(link.scouted_locations == std::vector<std::int64_t>(save.hints().begin(), save.hints().end()));
+    REQUIRE(link.hinted_locations.empty());
+}
+
+TEST_CASE("hint_board: an empty pool unlocks nothing", "[mth][hints]")
+{
+    mth::test::FakeApLink link;
+    mth::ApState state;
+    connect_with(state, 0);
+    mth::ScoutStore scouts;
+    mth::ApSaveState save = detached();
+
+    REQUIRE(mth::hints_unlocked(0, 0) == 0);
+    mth::update_hint_board(save, state);
+    mth::announce_hint_board(save, state, scouts, link);
+    REQUIRE(save.hints().empty());
+    REQUIRE(link.scouted_locations.empty());
+    REQUIRE(mth::hint_board_row(0, save, state, scouts).name == "No hint");
+}
+
+TEST_CASE("hint_board: saved hints outside the pool or past the eighth are ignored", "[mth][hints]")
+{
+    mth::test::FakeApLink link;
+    mth::ApState state;
+    connect_with(state, 100);
+    mth::ScoutStore scouts;
+    mth::ApSaveState save = detached();
+    // 5000 is not one of the slot's locations, and 11 and 12 are the ninth and tenth valid ones.
+    save.deserialize("h 3\nh 5000\nh 4\nh 5\nh 6\nh 7\nh 8\nh 9\nh 10\nh 11\nh 12\n");
+
+    REQUIRE(mth::board_hints(save, state) == std::vector<int>{3, 4, 5, 6, 7, 8, 9, 10});
+    REQUIRE(mth::hint_board_row(1, save, state, scouts).name == "Hint 2");
+
+    const std::vector<std::int64_t> board{3, 4, 5, 6, 7, 8, 9, 10};
+    mth::scout_hint_board(save, state, link);
+    REQUIRE(link.scouted_locations == board);
+    mth::announce_hint_board(save, state, scouts, link);
+    REQUIRE(link.hinted_locations == board);
+
+    // A full board takes no more hints, however many checks come in.
+    check_up_to(save, 90);
+    const std::string before = save.serialize();
+    mth::update_hint_board(save, state);
+    REQUIRE(mth::board_hints(save, state) == std::vector<int>{3, 4, 5, 6, 7, 8, 9, 10});
+    REQUIRE(save.hints().size() == 11);
+    REQUIRE(save.serialize() == before);
+}
+
+TEST_CASE("hint_board: Panino shows the board only with a session, and is shut only when locked out without one", "[mth][hints]")
+{
+    // Never connected: the ordinary vendor.
+    REQUIRE_FALSE(mth::hint_board_active(true, false, false));
+    REQUIRE_FALSE(mth::fetch_vendor_closed(false, false));
+    // Connected with the session's save attached: the board, lockout or not.
+    REQUIRE(mth::hint_board_active(true, true, true));
+    REQUIRE_FALSE(mth::fetch_vendor_closed(true, true));
+    // Connected before the save attaches, or after the link dropped: shut.
+    REQUIRE_FALSE(mth::hint_board_active(true, true, false));
+    REQUIRE(mth::fetch_vendor_closed(true, false));
+    // A build where his event handler cannot be hooked has no board.
+    REQUIRE_FALSE(mth::hint_board_active(false, true, true));
 }
 
 TEST_CASE("hint_board: rows read as locked, hinted or found", "[mth][hints]")
@@ -175,7 +249,7 @@ TEST_CASE("hint_board: rows read as locked, hinted or found", "[mth][hints]")
     REQUIRE(mth::hint_board_row(0, save, state, scouts).desc == "Check 1 more location");
 
     check_up_to(save, 20);
-    mth::update_hint_board(save, state, scouts, link);
+    mth::update_hint_board(save, state);
     const int theirs = save.hints()[0];
     const int ours = save.hints()[1];
     REQUIRE(mth::hint_board_row(0, save, state, scouts).name == "Hint 1");
@@ -229,7 +303,7 @@ TEST_CASE("hint_board: long hints are cut to the description box, location last"
     REQUIRE(fits == "Bob's Sword is at Bayou: Chest");
 }
 
-TEST_CASE("hint_board: saves from before the board load, and unknown lines are skipped", "[mth][hints][save]")
+TEST_CASE("hint_board: a save with no hint lines loads, and unknown lines are skipped", "[mth][hints][save]")
 {
     mth::ApSaveState old = detached();
     old.deserialize("c 4\nc 9\ng 0\ns 2\n");

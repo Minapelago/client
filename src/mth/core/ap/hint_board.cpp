@@ -84,8 +84,8 @@ std::string sanitize_game_text(std::string_view text)
 
 std::string format_hint(std::string_view owner, std::string_view item, std::string_view location, bool is_self)
 {
-    constexpr std::size_t kOwnerMin = 20;
-    constexpr std::size_t kItemMin = 40;
+    constexpr std::size_t kOwnerClip = 20;
+    constexpr std::size_t kItemClip = 40;
 
     std::string who = is_self ? std::string("Your") : sanitize_game_text(owner) + "'s";
     std::string what = sanitize_game_text(item);
@@ -93,17 +93,26 @@ std::string format_hint(std::string_view owner, std::string_view item, std::stri
     const auto total = [&] { return char_count(who) + char_count(what) + char_count(where) + std::string_view("  is at ").size(); };
 
     if (total() > kHintTextMax && !is_self)
-        who = clip(sanitize_game_text(owner), kOwnerMin) + "'s";
+        who = clip(sanitize_game_text(owner), kOwnerClip) + "'s";
     if (total() > kHintTextMax)
-        what = clip(std::move(what), kItemMin);
+        what = clip(std::move(what), kItemClip);
     if (const std::size_t over = total() > kHintTextMax ? total() - kHintTextMax : 0; over != 0)
         where = clip(where, char_count(where) - over);
     return who + " " + what + " is at " + where;
 }
 
+std::vector<int> board_hints(const ApSaveState &save, const ApState &state)
+{
+    std::vector<int> out;
+    for (int loc : save.hints())
+        if (out.size() < static_cast<std::size_t>(kHintBoardRows) && state.is_valid_location(ap_loc_id(loc)))
+            out.push_back(loc);
+    return out;
+}
+
 HintRow hint_board_row(int row, const ApSaveState &save, const ApState &state, const ScoutStore &scouts)
 {
-    const auto &hints = save.hints();
+    const std::vector<int> hints = board_hints(save, state);
     if (row >= 0 && static_cast<std::size_t>(row) < hints.size())
     {
         const int loc = hints[static_cast<std::size_t>(row)];
@@ -118,40 +127,43 @@ HintRow hint_board_row(int row, const ApSaveState &save, const ApState &state, c
     return {"Locked", "Check " + std::to_string(need) + (need == 1 ? " more location" : " more locations")};
 }
 
-void update_hint_board(ApSaveState &save, const ApState &state, ScoutStore &scouts, IApLink &link)
+void update_hint_board(ApSaveState &save, const ApState &state)
 {
-    const auto unlocked = static_cast<std::size_t>(hints_unlocked(checked_in_pool(save, state), pool_size(state)));
-    if (save.hints().size() < unlocked)
-    {
-        std::set<std::int64_t> open;
-        for (std::int64_t id : state.valid_locations())
-            if (!save.is_checked(static_cast<int>(id)) && std::find(save.hints().begin(), save.hints().end(), static_cast<int>(id)) == save.hints().end())
-                open.insert(id);
-        bool added = false;
-        for (std::int64_t id : hint_order(state.seed(), state.player_slot(), open))
-        {
-            if (save.hints().size() >= unlocked)
-                break;
-            save.add_hint(static_cast<int>(id));
-            added = true;
-            pal::logf(pal::LogLevel::Info, "hints: hint %zu unlocked at location %lld", save.hints().size(), static_cast<long long>(id));
-        }
-        if (added)
-            save.stage();
-    }
+    std::vector<int> hints = board_hints(save, state);
+    const int checked = checked_in_pool(save, state);
+    const auto unlocked = static_cast<std::size_t>(hints_unlocked(checked, pool_size(state)));
+    const auto unchecked_hints = std::count_if(hints.begin(), hints.end(), [&](int loc) { return !save.is_checked(loc); });
+    // Nothing to do unless a hint is owed and a location is free for it, which keeps the pool scan off the ticks where the board cannot change.
+    if (hints.size() >= unlocked || pool_size(state) - checked - unchecked_hints <= 0)
+        return;
 
-    std::vector<std::int64_t> ids;
-    for (int loc : save.hints())
-        if (scouts.mark_requested(ap_loc_id(loc)))
-            ids.push_back(ap_loc_id(loc));
-    if (!ids.empty())
-        link.scout_locations(ids, false);
+    std::set<std::int64_t> open;
+    for (std::int64_t id : state.valid_locations())
+        if (!save.is_checked(static_cast<int>(id)) && std::find(hints.begin(), hints.end(), static_cast<int>(id)) == hints.end())
+            open.insert(id);
+    for (std::int64_t id : hint_order(state.seed(), state.player_slot(), open))
+    {
+        if (hints.size() >= unlocked)
+            break;
+        hints.push_back(static_cast<int>(id));
+        save.add_hint(static_cast<int>(id));
+        pal::logf(pal::LogLevel::Info, "hints: hint %zu unlocked at location %lld", hints.size(), static_cast<long long>(id));
+    }
+    // Staged state reaches disk with the next game save, so a choice is durable from then on.
+    save.stage();
 }
 
-void announce_hint_board(const ApSaveState &save, ScoutStore &scouts, IApLink &link)
+void scout_hint_board(const ApSaveState &save, const ApState &state, IApLink &link)
+{
+    const std::vector<int> hints = board_hints(save, state);
+    if (!hints.empty())
+        link.scout_locations(std::vector<std::int64_t>(hints.begin(), hints.end()), false);
+}
+
+void announce_hint_board(const ApSaveState &save, const ApState &state, ScoutStore &scouts, IApLink &link)
 {
     std::vector<std::int64_t> ids;
-    for (int loc : save.hints())
+    for (int loc : board_hints(save, state))
         if (scouts.mark_hinted(ap_loc_id(loc)))
             ids.push_back(ap_loc_id(loc));
     if (!ids.empty())

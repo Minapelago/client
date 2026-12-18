@@ -72,17 +72,10 @@ class ScoutStore
         return hinted_.insert(location).second;
     }
 
-    // True the first time a location is asked about since the last forget_hints. The hint board scouts its locations once per connection with it.
-    bool mark_requested(std::int64_t location)
-    {
-        return requested_.insert(location).second;
-    }
-
     // Called when a connection begins or ends. The scouted items stay.
     void forget_hints()
     {
         hinted_.clear();
-        requested_.clear();
     }
 
   private:
@@ -91,7 +84,6 @@ class ScoutStore
     std::map<std::pair<int, std::int64_t>, std::string> item_names_; // by (receiving slot, item id): item ids are only unique within a game
     std::map<std::int64_t, std::string> location_names_;
     std::set<std::int64_t> hinted_;
-    std::set<std::int64_t> requested_;
     int our_slot_{-1};
 };
 
