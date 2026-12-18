@@ -26,6 +26,8 @@ class ScoutStore
             players_[slot] = player;
         for (const auto &[key, name] : info.item_names)
             item_names_[key] = name;
+        for (const auto &[id, name] : info.location_names)
+            location_names_[id] = name;
     }
 
     // What the location holds; nullopt when it has not been scouted. Returned by value, so a later merge cannot invalidate it.
@@ -57,6 +59,8 @@ class ScoutStore
             out.player_alias = p->second.alias;
             out.player_game = p->second.game;
         }
+        if (const auto loc = location_names_.find(location); loc != location_names_.end())
+            out.location_name = loc->second;
         out.item_flags = it->flags;
         out.is_self = it->player == our_slot_;
         return out;
@@ -68,17 +72,26 @@ class ScoutStore
         return hinted_.insert(location).second;
     }
 
+    // True the first time a location is asked about since the last forget_hints. The hint board scouts its locations once per connection with it.
+    bool mark_requested(std::int64_t location)
+    {
+        return requested_.insert(location).second;
+    }
+
     // Called when a connection begins or ends. The scouted items stay.
     void forget_hints()
     {
         hinted_.clear();
+        requested_.clear();
     }
 
   private:
     std::unordered_map<std::int64_t, ScoutedItem> items_;
     std::map<int, ScoutPlayer> players_;
     std::map<std::pair<int, std::int64_t>, std::string> item_names_; // by (receiving slot, item id): item ids are only unique within a game
+    std::map<std::int64_t, std::string> location_names_;
     std::set<std::int64_t> hinted_;
+    std::set<std::int64_t> requested_;
     int our_slot_{-1};
 };
 

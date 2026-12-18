@@ -458,6 +458,8 @@ TEST_CASE("ApLink: a scout asks for hints only when told to, and its reply carri
 
     REQUIRE(info.our_slot == 3);
     REQUIRE(info.items.size() == 2);
+    REQUIRE(info.location_names.contains(6));
+    REQUIRE(info.location_names.contains(7));
     REQUIRE(info.items[0].location == 6);
     REQUIRE(info.items[0].item == 3001);
     REQUIRE(info.items[0].player == 3);

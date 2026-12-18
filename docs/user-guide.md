@@ -86,6 +86,12 @@ A chest's colour tells you what kind of item is inside:
 
 This game's own traps look like a Bonestone with a black band, and their chest has the filler colour.
 
+### Panino's hints
+
+While you are connected, Panino (the cat under the train station in Ossex) trades in hints and sells nothing. His menu has eight hint rows. One unlocks for every 10% of your locations you have checked, and a locked row says how many more checks it needs. An unlocked row reads "Alice's Hero Relic is at Ossex: Sewer Chest": whose item it is, what it is, and where in your world it sits. Each hint picks a location you have not checked yet and keeps it for the rest of the seed, and its row is marked "(found)" once you check that location. A hint is sent to the server, where trackers and the text client can see it, the first time you open his menu after it unlocks. Until then it only exists on his board.
+
+Without a connection he is the ordinary vendor on a save that has never been connected, and closed on a save that has.
+
 ### Goals
 
 - N Generators completed (configurable).

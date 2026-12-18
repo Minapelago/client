@@ -171,6 +171,17 @@ void shop_enumerate_locs(void *shop_menu, void (*sink)(int loc, void *ctx), void
     }
 }
 
+int shop_cursor(void *shop_menu)
+{
+    return pal::at<int>(shop_menu, kShopCursorOff);
+}
+
+void shop_set_cursor(void *shop_menu, int row)
+{
+    if (g_orig_set_cursor != nullptr)
+        g_orig_set_cursor(shop_menu, row, false);
+}
+
 // Not mode-gated: SetupBoxes builds a live text widget for the appearance menu too. on_shop_set_cursor resolves a location first and bails without one; keep
 // that order or the appearance menu's title gets an AP name.
 void *shop_name_widget(void *shop_menu)

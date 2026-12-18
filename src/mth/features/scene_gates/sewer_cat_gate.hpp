@@ -13,8 +13,7 @@ namespace mth
 // Makes the sewer-cat fetch vendor ("Panino") non-interactible while should_disable() is true (#88). Vanilla, he takes an order for an item still in the world
 // and later spawns the real pickup, handing over an item AP never routed.
 //
-// Found by scene walk because his OnNPCEvent is neither exposed by the mod API nor signature-carved, so a detour resolves to nothing on Windows. Only the
-// prompt is suppressed: his UpdateState still delivers orders already in the save.
+// Found by scene walk. Only the prompt is suppressed: his UpdateState still delivers orders already in the save.
 //
 // The walk repeats because he is reconstructed on each appearance. No game pointer is held across ticks.
 class SewerCatGate

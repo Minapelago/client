@@ -52,6 +52,14 @@
   {
    "name": "_ZN10SpawnPoint11RefSaveDataEi",
    "kind": "Code"
+  },
+  {
+   "name": "_ZN20NPCBehavior_SewerCat10OnNPCEventEjP17InteractEventInfo",
+   "kind": "Code"
+  },
+  {
+   "name": "_ZN15DialogueManager11ReplaceTextER8ycStringPKci",
+   "kind": "Code"
   }
  ],
  "windows": {
@@ -97,6 +105,12 @@
   },
   "_ZN10SpawnPoint11RefSaveDataEi": {
    "rva": 11233184
+  },
+  "_ZN20NPCBehavior_SewerCat10OnNPCEventEjP17InteractEventInfo": {
+   "rva": 3121264
+  },
+  "_ZN15DialogueManager11ReplaceTextER8ycStringPKci": {
+   "rva": 8260944
   }
  },
  "linux": {

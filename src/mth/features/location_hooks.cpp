@@ -2,6 +2,7 @@
 
 #include <bit>
 #include <cstdint>
+#include <cstring>
 #include <functional>
 #include <set>
 #include <vector>
@@ -18,6 +19,7 @@
 #include "mth/features/item_visuals.hpp"
 #include "mth/features/menus/shop_menu.hpp"
 #include "mth/features/name_key.hpp"
+#include "mth/features/panino_hints.hpp"
 #include "pal/pal_game.hpp"
 #include "pal/pal_log.hpp"
 #include "pal/pal_mem.hpp"
@@ -421,6 +423,8 @@ bool on_shop_flatten()
 // vanilla text otherwise. The enumerate sink is captureless because g_bridge/g_scout are file-scope globals.
 void on_shop_set_cursor(void *shop_menu)
 {
+    if (mth::panino_hints_set_text(shop_menu))
+        return;
     if (g_bridge == nullptr || g_scout == nullptr)
         return;
 
@@ -474,6 +478,12 @@ std::uint64_t (*g_orig_shop_oos)(void *, void *) = nullptr;
 
 std::uint64_t repl_shop_is_out_of_stock(void *shop_def, void *out_info)
 {
+    // The original zeroes these 16 OutInfo bytes on entry.
+    if (mth::panino_hints_in_stock(shop_def))
+    {
+        std::memset(out_info, 0, 0x10);
+        return 0;
+    }
     // SaveSlot::Upgrade reaches IsOutOfStock on the save thread, whose item queries skip the override anyway, so only the game thread moves the depth.
     if (!mod::on_game_thread())
         return g_orig_shop_oos != nullptr ? g_orig_shop_oos(shop_def, out_info) : 0;
