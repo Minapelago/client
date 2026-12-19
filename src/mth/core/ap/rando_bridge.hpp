@@ -59,6 +59,12 @@ class RandoBridge
     // native collected-bit enforcement to render server-collected (Collect/coop) chests opened on reload.
     [[nodiscard]] const std::set<int> *checked_slots() const;
 
+    // The attached per-(seed, slot) state, or nullptr between sessions. Game thread.
+    [[nodiscard]] ApSaveState *save_state() const
+    {
+        return save_;
+    }
+
   private:
     IApLink &link_;
     ApState &state_;

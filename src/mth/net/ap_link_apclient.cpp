@@ -464,9 +464,11 @@ void ApLink::setup_handlers(const std::string &slot, const std::string &password
             mth::ApScoutInfo out;
             out.items.reserve(items.size());
             out.our_slot = client_->get_player_number();
+            const std::string our_game = client_->get_player_game(out.our_slot);
             for (const auto &it : items)
             {
                 out.items.push_back({it.location, it.item, it.player, it.flags});
+                out.location_names.try_emplace(it.location, client_->get_location_name(it.location, our_game));
                 auto [player, added] = out.players.try_emplace(it.player);
                 if (added)
                     player->second = {client_->get_player_alias(it.player), client_->get_player_game(it.player)};

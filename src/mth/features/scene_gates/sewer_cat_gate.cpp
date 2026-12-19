@@ -9,6 +9,7 @@
 #include "mth/core/game/game_layout.hpp"
 #include "mth/features/scene_gates/scene_walk.hpp"
 #include "pal/pal_log.hpp"
+#include "pal/pal_mem.hpp"
 
 namespace
 {
@@ -38,8 +39,8 @@ SewerCatGate::SewerCatGate(std::function<bool()> should_disable) : should_disabl
 
 // The owner link decides. The sibling is a fallback for a moved owner offset, used only when the child list holds exactly one interact component: with two NPCs
 // on one entity a guess disables the wrong one, and every later walk sees the byte already set. A sibling win in the log means the owner offset needs
-// re-checking. Writes only on a 0->1 transition.
-void SewerCatGate::disable_vendor(void *behavior, void *sibling_interact, bool sibling_unique)
+// re-checking. Writes only on a 0->1 transition, and clears only the byte this gate set.
+void SewerCatGate::set_vendor(void *behavior, void *sibling_interact, bool sibling_unique, bool disable)
 {
     const char *via = "owner";
     void *ic = interact_via_owner(behavior);
@@ -57,13 +58,25 @@ void SewerCatGate::disable_vendor(void *behavior, void *sibling_interact, bool s
         }
         return;
     }
-    if (disable_interact(ic))
-        pal::logf(pal::LogLevel::Info, "panino: fetch vendor %p disabled (interact %p via %s) (#88)", behavior, ic, via);
+    if (disable)
+    {
+        if (disable_interact(ic))
+        {
+            disabled_interact_ = ic;
+            pal::logf(pal::LogLevel::Info, "panino: fetch vendor %p disabled (interact %p via %s) (#88)", behavior, ic, via);
+        }
+    }
+    else if (ic == disabled_interact_)
+    {
+        pal::at<std::uint8_t>(ic, layout::kInteractDisabledOff) = 0;
+        pal::logf(pal::LogLevel::Info, "panino: fetch vendor %p enabled again (interact %p via %s)", behavior, ic, via);
+    }
 }
 
 void SewerCatGate::tick()
 {
-    if (!should_disable_ || !should_disable_())
+    const bool disable = should_disable_ && should_disable_();
+    if (!disable && disabled_interact_ == nullptr)
         return;
     void *root = walker_.due_root();
     if (root == nullptr)
@@ -89,9 +102,12 @@ void SewerCatGate::tick()
                                             }
                                             if (vendor == nullptr)
                                                 return true;
-                                            disable_vendor(vendor, interact, interact_count == 1);
+                                            set_vendor(vendor, interact, interact_count == 1, disable);
                                             return false; // one dedicated instance per world; nothing left to find
                                         });
+    // Either the byte was cleared or the instance that carried it is gone.
+    if (!disable)
+        disabled_interact_ = nullptr;
     if (walk.stopped_by_visitor)
         return;
     walker_.report(walk);
@@ -100,6 +116,7 @@ void SewerCatGate::tick()
 void SewerCatGate::on_world_destroy()
 {
     walker_.reset_cadence();
+    disabled_interact_ = nullptr;
 }
 
 } // namespace mth

@@ -5,6 +5,7 @@
 #include <set>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace mth
 {
@@ -33,6 +34,16 @@ class ApSaveState
     void mark_checked(int location_index);
     void mark_granted(int item_index);
 
+    // Hint board locations in unlock order; entry k belongs to hint k + 1 and never changes once added.
+    [[nodiscard]] const std::vector<int> &hints() const
+    {
+        return hints_;
+    }
+    void add_hint(int location_index)
+    {
+        hints_.push_back(location_index);
+    }
+
     // The game's 0-based save-slot index this AP game lives on (-1 = not yet known). Lets the mod
     // enforce modifiers on only this slot across sessions, never a vanilla profile.
     [[nodiscard]] int game_slot() const
@@ -51,6 +62,7 @@ class ApSaveState
     StoreFn store_fn_;
     std::set<int> checked_;
     std::set<int> granted_;
+    std::vector<int> hints_;
     int game_slot_{-1};
 };
 

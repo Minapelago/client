@@ -71,6 +71,11 @@ class ApState
     {
         return valid_locations_.contains(id);
     }
+    // The slot's location pool: every id the server listed as checked or missing on connect.
+    [[nodiscard]] const std::set<std::int64_t> &valid_locations() const
+    {
+        return valid_locations_;
+    }
     // slot_data "removed_locations": pruned from the pool, so the client treats them as already collected. Disjoint from valid_locations_ (see apply).
     [[nodiscard]] bool is_removed_location(std::int64_t id) const
     {

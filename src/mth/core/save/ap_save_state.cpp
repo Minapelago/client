@@ -10,7 +10,8 @@
 namespace mth
 {
 
-// File format: "c <int>" = checked location, "g <int>" = granted item, "s <int>" = game save slot
+// File format: "c <int>" = checked location, "g <int>" = granted item, "s <int>" = game save slot, "h <int>" = hint board location, in unlock order.
+// A reader skips tags it does not know.
 ApSaveState::ApSaveState(LoadFn load, StoreFn store) : load_fn_(std::move(load)), store_fn_(std::move(store))
 {
     if (load_fn_)
@@ -27,6 +28,8 @@ std::string ApSaveState::serialize() const
         out += "c " + std::to_string(v) + "\n";
     for (int v : granted_)
         out += "g " + std::to_string(v) + "\n";
+    for (int v : hints_)
+        out += "h " + std::to_string(v) + "\n";
     if (game_slot_ >= 0)
         out += "s " + std::to_string(game_slot_) + "\n";
     return out;
@@ -37,6 +40,7 @@ void ApSaveState::deserialize(std::string_view text)
     // Replaces the state, so it inverts serialize() however often it runs.
     checked_.clear();
     granted_.clear();
+    hints_.clear();
     game_slot_ = -1;
 
     std::istringstream in{std::string(text)};
@@ -50,6 +54,8 @@ void ApSaveState::deserialize(std::string_view text)
             granted_.insert(value);
         else if (tag == 's')
             game_slot_ = value;
+        else if (tag == 'h')
+            hints_.push_back(value);
     }
 }
 

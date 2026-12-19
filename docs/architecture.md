@@ -117,7 +117,8 @@ few symbols that would otherwise raise it.
 ## Repository layout
 
 ```
-src/mth/core/ap/       AP link interface, state, coordinator, slot_data, ID tables, location/item bridge, inbound granter
+src/mth/core/ap/       AP link interface, state, coordinator, slot_data, ID tables, location/item bridge, inbound granter,
+                       hint board rules
 src/mth/core/save/     mod-owned save container: bundle, store, zip, AP save state, takeover state machine
 src/mth/core/game/     game data tables: layout offsets, symbols, component and gamestate ids, signature matcher,
                        modifiers, shop/title constants, pure game_tables predicates
@@ -125,7 +126,8 @@ src/mth/core/rules/    enforcement policy: gates, burrow boundary, progression (
                        goal and kear completion, traps, lock registry
 src/mth/core/console/  dev command parser, command queue, log ring, login prefs
 src/mth/app/           composition root: App, HookManager, startup gate probes
-src/mth/features/      per-feature game hooks (pickups, bosses, locks, item visuals, player tracking, item grants, save takeover);
+src/mth/features/      per-feature game hooks (pickups, bosses, locks, item visuals, player tracking, item grants, save takeover,
+                       Panino's hint board);
                        game_table_access.* reads and patches s_rItems / s_rItemCollection
 src/mth/features/scene_gates/  intro chest, sewer cat and ticket machine gates plus the shared scene_walk
 src/mth/features/menus/        pawn shop, shop menu, title gate and status menu caps

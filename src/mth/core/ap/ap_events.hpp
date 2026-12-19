@@ -43,6 +43,7 @@ struct ScoutInfo
     std::string player_game;
     unsigned item_flags{};
     bool is_self{};
+    std::string location_name;
 };
 
 // Description-widget text for a scouted location: recipient + their game, or a self form.
@@ -113,6 +114,7 @@ struct ApScoutInfo
     std::vector<ScoutedItem> items;
     std::map<int, ScoutPlayer> players;
     std::map<std::pair<int, std::int64_t>, std::string> item_names; // by (receiving slot, item id)
+    std::map<std::int64_t, std::string> location_names;             // our own locations, by id
     int our_slot{-1};
 };
 

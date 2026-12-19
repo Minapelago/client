@@ -12,6 +12,7 @@
 #include "mth/features/lock_hooks.hpp"
 #include "mth/features/menus/status_menu_caps.hpp"
 #include "mth/features/modifier_hooks.hpp"
+#include "mth/features/panino_hints.hpp"
 #include "mth/features/rope_shuffle.hpp"
 #include "mth/features/save_pollers.hpp"
 #include "mth/features/save_takeover.hpp"
@@ -75,6 +76,7 @@ class HookManager
     SaveTakeover save_takeover_;      // the title gate's StartGame detour calls it
     TrapHooks traps_;
     GhostPlayers ghost_players_; // the console toggles its echo
+    PaninoHints panino_hints_;
 };
 
 } // namespace mth

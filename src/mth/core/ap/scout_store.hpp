@@ -26,6 +26,8 @@ class ScoutStore
             players_[slot] = player;
         for (const auto &[key, name] : info.item_names)
             item_names_[key] = name;
+        for (const auto &[id, name] : info.location_names)
+            location_names_[id] = name;
     }
 
     // What the location holds; nullopt when it has not been scouted. Returned by value, so a later merge cannot invalidate it.
@@ -57,6 +59,8 @@ class ScoutStore
             out.player_alias = p->second.alias;
             out.player_game = p->second.game;
         }
+        if (const auto loc = location_names_.find(location); loc != location_names_.end())
+            out.location_name = loc->second;
         out.item_flags = it->flags;
         out.is_self = it->player == our_slot_;
         return out;
@@ -78,6 +82,7 @@ class ScoutStore
     std::unordered_map<std::int64_t, ScoutedItem> items_;
     std::map<int, ScoutPlayer> players_;
     std::map<std::pair<int, std::int64_t>, std::string> item_names_; // by (receiving slot, item id): item ids are only unique within a game
+    std::map<std::int64_t, std::string> location_names_;
     std::set<std::int64_t> hinted_;
     int our_slot_{-1};
 };

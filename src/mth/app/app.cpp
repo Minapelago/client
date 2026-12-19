@@ -14,6 +14,7 @@
 #include "mth/core/ap/ap_link.hpp"
 #include "mth/core/ap/area_reporter.hpp"
 #include "mth/core/ap/broadcast.hpp"
+#include "mth/core/ap/hint_board.hpp"
 #include "mth/core/ap/rando_bridge.hpp"
 #include "mth/core/game/game_layout.hpp"
 #include "mth/core/game/game_symbols.hpp"
@@ -215,6 +216,7 @@ void App::drive_tick()
     if (session_ && session_->resend.fire(link_->is_connected()))
     {
         rando_->flush(); // (re)connect: resend the full persisted checked set; server dedups
+        scout_hint_board(session_->save, state_, *link_);
         pal::logf(pal::LogLevel::Info, "outbound: (re)connect -> flushed checked-set");
     }
     hooks_->traps_.tick();

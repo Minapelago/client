@@ -17,6 +17,8 @@ bool install_shop_text_hook(ShopTextFn on_set_cursor);
 // ShopMenu accessors and text mutators.
 [[nodiscard]] int shop_selected_loc(void *shop_menu); // -1 if sold-out / itemType 0x65 / invalid
 void shop_enumerate_locs(void *shop_menu, void (*sink)(int loc, void *ctx), void *ctx);
+[[nodiscard]] int shop_cursor(void *shop_menu); // selected row
+void shop_set_cursor(void *shop_menu, int row); // the game's own SetCursor, without the text post-hook
 [[nodiscard]] void *shop_name_widget(void *shop_menu);
 [[nodiscard]] void *shop_desc_widget(void *shop_menu);
 
