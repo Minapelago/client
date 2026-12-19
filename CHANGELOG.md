@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.4.0](https://github.com/Minapelago/client/compare/v1.3.0...v1.4.0) (2026-12-19)
+
+
+### Features
+
+* Add a settings section to the login window ([#247](https://github.com/Minapelago/client/issues/247)) ([63a293b](https://github.com/Minapelago/client/commit/63a293b97dee02c95c76e526d422a29f2220bfe5))
+* add client-side support for rope shuffle ([#246](https://github.com/Minapelago/client/issues/246)) ([f6b055c](https://github.com/Minapelago/client/commit/f6b055cb6e5b84842ecbe58a90ec77aad4197ab9))
+* Draw the placed item sprite on pickups, shop boxes and chest items ([9859bbf](https://github.com/Minapelago/client/commit/9859bbf1fada68b4be673b21189c7a71eaf11405))
+* Panino gives hints at his shop ([#248](https://github.com/Minapelago/client/issues/248)) ([e395969](https://github.com/Minapelago/client/commit/e39596964d5fb41874c3364eec50296ec5ff57e3))
+
+
+### Bug fixes
+
+* Block entry to the septemburg well if Climb is not acquired ([a44bb6e](https://github.com/Minapelago/client/commit/a44bb6e12181546de464c6cd907460bfab949fb5))
+
 ## [1.3.0](https://github.com/Minapelago/client/compare/v1.2.2...v1.3.0) (2026-11-18)
 
 
