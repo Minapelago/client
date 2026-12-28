@@ -57,6 +57,7 @@ bool is_ap_denied(int idx)
         return true; // delete AP locations
     case 69:         // SidearmDrop
     case 70:         // SidearmRandom
+    case 71:         // SidearmFavorite
     case 72:         // SidearmRoulette
         return true; // reroll the equipped sidearm over an AP-granted one
     case 126:

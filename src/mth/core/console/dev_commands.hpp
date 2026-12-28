@@ -29,7 +29,8 @@ enum class CommandKind
     Switches,   // args: [] (log every rainbow switch in the live scene; #28 probe)
     Ghost,      // args: [] (toggle the ghost echo of the local player; dev only)
     BoneLabels, // args: [on|off] (label each bone in the room with its location id; dev only)
-    Ropes       // args: [on|off|list] (force rope shuffle on or off, over the seed; list logs this room's shuffled ropes)
+    Ropes,      // args: [on|off|list] (force rope shuffle on or off, over the seed; list logs this room's shuffled ropes)
+    Sidearms    // args: [on|off] (force sidearm shuffle on or off, over the seed)
 };
 
 struct ParsedCommand

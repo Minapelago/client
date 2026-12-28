@@ -76,6 +76,7 @@ TEST_CASE("parse_slot_data: an absent or empty blob yields every default", "[slo
         // A seed that says nothing about the shortcut switches gets vanilla ones, since it cannot grant any.
         REQUIRE_FALSE(cfg.mirror_switch_rando);
         REQUIRE_FALSE(cfg.rope_shuffle);
+        REQUIRE_FALSE(cfg.sidearm_shuffle);
         REQUIRE(cfg.lit_generator_lamp_mask == 0);
         REQUIRE(cfg.removed_locations.empty());
     }
@@ -97,9 +98,9 @@ TEST_CASE("parse_slot_data: a non-object blob does not throw and fails closed on
 
 TEST_CASE("parse_slot_data: the ability flags read as 0/non-0", "[slot_data]")
 {
-    const json data = {{"ossex_start", 1},       {"burrow_rando", 1},        {"swim_rando", 0},          {"rope_rando", 1},  {"puff_rando", 0},
-                       {"spring_rando", 1},      {"carry_rando", 1},         {"train_rando", 0},         {"death_link", 1},  {"wallet_cap", 1},
-                       {"train_pass_cost", 250}, {"mirror_switch_rando", 1}, {"merciless_deathlink", 1}, {"rope_shuffle", 1}};
+    const json data = {{"ossex_start", 1},       {"burrow_rando", 1},        {"swim_rando", 0},          {"rope_rando", 1},   {"puff_rando", 0},
+                       {"spring_rando", 1},      {"carry_rando", 1},         {"train_rando", 0},         {"death_link", 1},   {"wallet_cap", 1},
+                       {"train_pass_cost", 250}, {"mirror_switch_rando", 1}, {"merciless_deathlink", 1}, {"rope_shuffle", 1}, {"sidearm_shuffle", 1}};
     const mth::SlotDataConfig cfg = mth::parse_slot_data(data);
 
     REQUIRE(cfg.ossex_start);
@@ -116,6 +117,7 @@ TEST_CASE("parse_slot_data: the ability flags read as 0/non-0", "[slot_data]")
     REQUIRE(cfg.train_pass_cost == 250);
     REQUIRE(cfg.mirror_switch_rando);
     REQUIRE(cfg.rope_shuffle);
+    REQUIRE(cfg.sidearm_shuffle);
 }
 
 TEST_CASE("parse_slot_data: any non-zero number or true sets a flag, and fractions truncate", "[slot_data]")

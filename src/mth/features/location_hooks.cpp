@@ -20,6 +20,7 @@
 #include "mth/features/menus/shop_menu.hpp"
 #include "mth/features/name_key.hpp"
 #include "mth/features/panino_hints.hpp"
+#include "mth/features/sidearm_shuffle.hpp"
 #include "pal/pal_game.hpp"
 #include "pal/pal_log.hpp"
 #include "pal/pal_mem.hpp"
@@ -234,6 +235,7 @@ void reset_native_bit_enforcement()
 }
 
 void (*g_orig_pickup_init)(void *, int, int, bool) = nullptr;
+const mth::SidearmShuffle *g_sidearms = nullptr;
 
 // Flags the pickup killed and queues its entity for destruction; false without an entity or world.
 bool queue_destroy_pickup(void *self)
@@ -249,6 +251,12 @@ bool queue_destroy_pickup(void *self)
 
 void repl_pickup_init(void *self, int item_type, int loc_idx, bool flag)
 {
+    // Candles, bubbles and swapped-out sidearms all spawn through here. A pickup with a location index is an AP check and stays as it is.
+    if (loc_idx < 0 && g_sidearms != nullptr && g_sidearms->locked(item_type))
+    {
+        pal::logf(pal::LogLevel::Debug, "sidearm type %d is locked -> magic refill", item_type);
+        item_type = mth::layout::kMagicSmallItemType;
+    }
     // Read before the original: a native kill in Init nulls entity+0x40, the spawn point the key hangs off (GameComponent::Kill, Linux 0xcec14b).
     const mth::BoneRow *bone = g_pickup_offsets_ok && mth::is_bone_pickup(loc_idx, item_type) ? mth::find_bone(mth::component_name_key(self)) : nullptr;
     mth::bone_hooks::on_pickup_init(self);
@@ -411,6 +419,9 @@ void on_shop_item_refresh(void *shop_item)
         *stock = 0; // all levels bought -> sold out
     else if (any_ap)
         *stock = remaining;
+
+    if (g_sidearms != nullptr && g_sidearms->locked(pal::at<int>(def, mth::layout::kShopDefTypeOff)))
+        *stock = 0;
 }
 
 // Flattening is active while the AP bridge is attached (the LocationHooks lifetime, i.e. a connected session). Polled per Shop::Get.
@@ -522,9 +533,10 @@ int on_item_collected_query(int loc_idx, bool ownership_query)
 namespace mth
 {
 
-LocationHooks::LocationHooks(RandoBridge &bridge, ScoutStore *scout)
+LocationHooks::LocationHooks(RandoBridge &bridge, ScoutStore *scout, const SidearmShuffle &sidearms)
 {
     g_bridge = &bridge;
+    g_sidearms = &sidearms;
     g_scout = scout;
     item_visuals::install(scout);
     tables::resolve();

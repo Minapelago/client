@@ -80,6 +80,7 @@ inline constexpr std::ptrdiff_t kPickupSaveTrackedFlagOff = 0x3ac; // u8; nonzer
 // AP dummy item: itemType 1 (Shop_Exit, dead data) patched to kind 0 with sprite
 // assets borrowed from donor row 40 (kItemType_Treasure_Smallest).
 inline constexpr int kApDummyItemType = 1;
+inline constexpr int kMagicSmallItemType = 37; // kItemType_Magic_Small
 inline constexpr int kDummyAssetDonor = 40;
 
 // The only two item types that reach Player::AddVialUpgrade, which ORs bits into the durable vial
@@ -247,6 +248,7 @@ inline constexpr std::ptrdiff_t kShopItemVisibleOff = 0xe9;          // u8
 inline constexpr int kShopIconPaletteGroup = 3;
 inline constexpr std::ptrdiff_t kShopItemDefOff = 0xf8;   // ShopItem -> active ShopItemDef*
 inline constexpr std::ptrdiff_t kShopItemStockOff = 0xec; // ShopItem stock count; 0 renders the "sold out" box
+inline constexpr std::ptrdiff_t kShopDefTypeOff = 0x8;    // ShopItemDef game item type
 inline constexpr std::ptrdiff_t kShopDefFlagsOff = 0x18;  // ShopItemDef flags; bit 0 = never shows sold out
 inline constexpr std::ptrdiff_t kShopDefLocOff = 0x48;    // ShopItemDef cached GetCollectionIndex == loc_idx
 inline constexpr std::ptrdiff_t kShopDefNextOff = 0x28;   // ShopItemDef -> next variant (level chain), null-terminated
