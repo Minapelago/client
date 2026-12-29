@@ -58,7 +58,7 @@ bool is_ap_denied(int idx)
     case 69:         // SidearmDrop
     case 70:         // SidearmRandom
     case 72:         // SidearmRoulette
-        return true; // reroll the equipped sidearm over an AP-granted one
+        return true; // hand out or reroll sidearms
     case 71:         // SidearmFavorite
         return true; // swaps placed sidearms for the favorite inside Pickup::Init, after the sidearm shuffle lock check
     case 126:

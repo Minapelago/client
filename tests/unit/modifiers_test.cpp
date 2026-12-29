@@ -51,7 +51,7 @@ TEST_CASE("is_ap_denied refuses every save-mutating, shuffling and combo modifie
 
 TEST_CASE("is_ap_denied refuses continuous modifiers that break a randomized run, and only those", "[modifiers]")
 {
-    // Reach past the apworld's logic, hand out items, delete AP locations, reroll an AP sidearm, or skip the starting kit (bit 126).
+    // Reach past the apworld's logic, hand out items, delete AP locations, hand out or swap sidearms, or skip the starting kit (bit 126).
     for (int idx : {0, 21, 86, 107, 70, 71, 126, 89, 98, 116, 120})
     {
         INFO(idx);

@@ -235,7 +235,7 @@ void reset_native_bit_enforcement()
 }
 
 void (*g_orig_pickup_init)(void *, int, int, bool) = nullptr;
-const mth::SidearmShuffle *g_sidearms = nullptr;
+const mth::SidearmShuffle *g_sidearms = nullptr; // set before the hooks that read it are installed
 
 // Flags the pickup killed and queues its entity for destruction; false without an entity or world.
 bool queue_destroy_pickup(void *self)
@@ -251,8 +251,8 @@ bool queue_destroy_pickup(void *self)
 
 void repl_pickup_init(void *self, int item_type, int loc_idx, bool flag)
 {
-    // Candles, bubbles and swapped-out sidearms all spawn through here. A pickup with a location index is an AP check and stays as it is.
-    if (loc_idx < 0 && g_sidearms != nullptr && g_sidearms->locked(item_type))
+    // Candles, bubbles and swapped-out sidearms all spawn through here. A pickup with a location index is never swapped.
+    if (loc_idx < 0 && g_sidearms->locked(item_type))
     {
         pal::logf(pal::LogLevel::Debug, "sidearm type %d is locked -> magic refill", item_type);
         item_type = mth::layout::kMagicSmallItemType;
@@ -420,7 +420,7 @@ void on_shop_item_refresh(void *shop_item)
     else if (any_ap)
         *stock = remaining;
 
-    if (g_sidearms != nullptr && g_sidearms->locked(pal::at<int>(def, mth::layout::kShopDefTypeOff)))
+    if (g_sidearms->locked(pal::at<int>(def, mth::layout::kShopDefTypeOff)))
         *stock = 0;
 }
 

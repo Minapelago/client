@@ -13,7 +13,8 @@ class SidearmShuffle;
 
 // Outbound location checks from world pickups and shop buys: Pickup::Init (AP-dummy
 // redirect + checked-location despawn), Pickup::OnPickup (collect detect), and the
-// PAL shop-purchase hook. Also patches the AP dummy item row at construction.
+// PAL shop-purchase hook. Also patches the AP dummy item row at construction, swaps locked
+// sidearm pickups for a magic refill and shows locked sidearms as sold out in shops.
 class LocationHooks
 {
   public:
