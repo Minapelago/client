@@ -34,7 +34,7 @@ namespace mth
 
 HookManager::HookManager(RandoBridge &rando, ScoutStore &scout, ApState &state, ApSaveBundleStore &bundle, IApLink &link,
                          std::function<void(const std::string &)> send_death, std::function<void *()> get_player)
-    : rando_(rando), get_player_(get_player), location_hooks_(rando, &scout), boss_tracker_(rando), goal_tracker_(rando),
+    : rando_(rando), get_player_(get_player), location_hooks_(rando, &scout, sidearm_shuffle_), boss_tracker_(rando), goal_tracker_(rando),
       death_hooks_(std::move(send_death), std::move(get_player)), ability_hooks_([&state](std::int64_t id) { return state.has_received(id); }),
       // vendor_locked runs first so the lockout arms for Pawnty while the hint board keeps Panino open.
       sewer_cat_gate_([this, &state] { return fetch_vendor_closed(vendor_locked(state), panino_hints_active()); }),
@@ -124,6 +124,7 @@ void HookManager::tick(ApState &state, const SessionPolicy &policy, int save_gam
     const bool slot_ok = !authed ? true : (save_game_slot >= 0 && modifier_hooks_.captured_ap_slot() == save_game_slot);
     ability_hooks_.set_enforce(armed && slot_ok);
     rope_shuffle_.tick(state, armed && slot_ok);
+    sidearm_shuffle_.tick(state, armed && slot_ok);
     // Both write durable save fields, so both need authed too: slot_ok alone is true offline.
     clear_starter_weapon_swap(authed, slot_ok);
     intro_chest_gate_.enforce_weapon_grants(state, authed, slot_ok);

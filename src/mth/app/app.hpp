@@ -103,6 +103,8 @@ class App
     // dev: force rope shuffle on or off, over the seed's option. Works with no AP session and arms enforcement like set_ability_randomized.
     void set_rope_shuffle(bool on);
     void log_room_ropes(); // this room's shuffled ropes, one log line each
+    // dev: force sidearm shuffle on or off, over the seed's option. Same arming as set_rope_shuffle.
+    void set_sidearm_shuffle(bool on);
     // dev: toggle the ghost echo of the local player, sent through the server.
     void toggle_ghost_echo();
     // dev: label each bone in the room with its location id.

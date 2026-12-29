@@ -69,7 +69,6 @@ inline constexpr int kKindTreasure = 6;
 inline constexpr int kKindTrinket = 11;
 inline constexpr int kKindBonestone = 12;
 inline constexpr int kFirstWeaponType = 2;
-inline constexpr int kFirstSidearmType = 21;
 inline constexpr int kBonestonePickupType = 51;
 inline constexpr int kKeyType = 63;
 inline constexpr int kTrinketPickupType = 67;
@@ -78,7 +77,7 @@ inline constexpr int kHudToPickupType[][2] = {{88, 102}, {89, 103}, {91, 78}};
 inline constexpr float kTrinketIconLift = -2.0f; // trinket icons are drawn 2 px below their origin
 inline constexpr const char *kWeaponSheet = "objects/weaponPickups.anb.yc";
 inline constexpr const char *kWeaponSeqs[kWeaponFamilyCount] = {"whip", "hammer", "daggers", "buster", "shield"};
-// s_rSubWeapons pickup sheets, by item type from kFirstSidearmType.
+// s_rSubWeapons pickup sheets, by item type from kSidearmTypeFirst.
 inline constexpr const char *kSidearmSheets[] = {
     "objects/throwingAxePickup.anb.yc",   "objects/throwingKnifePickup.anb.yc",    "objects/warpPortalPickup.anb.yc", "objects/chargeLanternPickup.anb.yc",
     "objects/bucklerDriverPickup.anb.yc", "objects/chemicalClackersPickup.anb.yc", "objects/bicyclePickup.anb.yc",    "objects/hollowersRocksPickup.anb.yc",
@@ -105,6 +104,8 @@ inline constexpr const char *kSidearmSheets[] = {
         return fishing_rod_itemtype(1);
     if (ap_item >= kKearBlockItemBase && ap_item < kAbilityItemBase)
         return display_detail::kKeyType;
+    if (ap_item >= kSidearmUnlockItemBase && ap_item < kSidearmUnlockItemBase + kSidearmUnlockCount)
+        return kSidearmTypeFirst + static_cast<int>(ap_item - kSidearmUnlockItemBase);
     return -1;
 }
 
@@ -131,7 +132,7 @@ inline constexpr const char *kSidearmSheets[] = {
     }
     if (row->kind == kKindSidearm)
     {
-        const int idx = item_type - kFirstSidearmType;
+        const int idx = item_type - kSidearmTypeFirst;
         if (idx < 0 || idx >= static_cast<int>(std::size(kSidearmSheets)))
             return std::nullopt;
         return ItemDisplay{kSidearmSheets[idx], "idle"};

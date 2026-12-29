@@ -71,7 +71,7 @@ Chests, Trinket Boxes, Kears, Legovitch's Arms, the Trinket Bazaar, The Emporium
 
 ### Items
 
-Abilities (Burrow, Carry, Swim, Climb, Spring, Bounce, Train), progressive Weapon upgrades, Trinkets, Trinket Bags, Health / Spark / Magic (Sidearm) / Vial / Underlab upgrades, Kear Locks (one lock per item), Bone-Up stat caps, Bonestone and Bones (various quantities), and Magic / Health / Plasma / Vial refills.
+Abilities (Burrow, Carry, Swim, Climb, Spring, Bounce, Train), progressive Weapon upgrades, Trinkets, Trinket Bags, Health / Spark / Magic (Sidearm) / Vial / Underlab upgrades, Kear Locks (one lock per item), Sidearms, Bone-Up stat caps, Bonestone and Bones (various quantities), and Magic / Health / Plasma / Vial refills.
 
 ### Item visuals
 

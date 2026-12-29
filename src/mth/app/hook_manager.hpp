@@ -19,6 +19,7 @@
 #include "mth/features/scene_gates/intro_chest_gate.hpp"
 #include "mth/features/scene_gates/ladder_door_gate.hpp"
 #include "mth/features/scene_gates/sewer_cat_gate.hpp"
+#include "mth/features/sidearm_shuffle.hpp"
 #include "mth/features/trap_hooks.hpp"
 
 namespace mth
@@ -60,6 +61,7 @@ class HookManager
 
   public:
     // App reaches the features directly for the console and session seams. A feature that references another is declared after it.
+    SidearmShuffle sidearm_shuffle_; // read by location_hooks_; the sidearms console command switches it
     LocationHooks location_hooks_;
     BossTracker boss_tracker_;
     GoalTracker goal_tracker_;

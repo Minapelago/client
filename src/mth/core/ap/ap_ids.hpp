@@ -17,7 +17,8 @@ namespace mth
 //     4  [4000..4999] blockers
 //     5  [5000..5999] traps
 //     6  [6000..6999] ropes               10 [10000..19999] bone spawn points (kBoneLocBase + bone table index)
-//     7+ reserved                         20+ reserved
+//     7  [7000..7999] sidearm unlocks     20+ reserved
+//     8+ reserved
 
 inline constexpr const char *kGameName = "Mina The Hollower"; // client/world contract; must match the apworld's game name
 
@@ -295,6 +296,11 @@ inline constexpr std::int64_t kBlockerItemBase = 4000;      // Mirrors End short
 inline constexpr std::int64_t kTrapItemBase = 5000;         // modifier traps (kTrapItemBase + modifier index)
 inline constexpr std::int64_t kTrapSegmentWidth = 1000;
 inline constexpr std::int64_t kRopeItemBase = 6000; // one item per shuffled rope (kRopeItemBase + rope table index)
+
+// "<Sidearm> Unlock" items, one per sidearm item type 21..33 in the game's order. Type 34, the Fishing Rod, has its own progressive item.
+inline constexpr std::int64_t kSidearmUnlockItemBase = 7000;
+inline constexpr int kSidearmTypeFirst = 21;
+inline constexpr int kSidearmUnlockCount = 13;
 
 // The apworld's five "<Color> Astral Switch" items sit at the bottom of the blocker segment in the apworld's color order, which differs from the
 // game's Color property. Index = id - kBlockerItemBase, value = the game color the switch reports.

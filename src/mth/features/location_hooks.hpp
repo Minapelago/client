@@ -9,15 +9,17 @@ namespace mth
 {
 
 class RandoBridge;
+class SidearmShuffle;
 
 // Outbound location checks from world pickups and shop buys: Pickup::Init (AP-dummy
 // redirect + checked-location despawn), Pickup::OnPickup (collect detect), and the
-// PAL shop-purchase hook. Also patches the AP dummy item row at construction.
+// PAL shop-purchase hook. Also patches the AP dummy item row at construction, swaps locked
+// sidearm pickups for a magic refill and shows locked sidearms as sold out in shops.
 class LocationHooks
 {
   public:
-    // `scout` may be null, which leaves shop box text and item visuals vanilla.
-    explicit LocationHooks(RandoBridge &bridge, ScoutStore *scout = nullptr);
+    // `scout` may be null, which leaves shop box text and item visuals vanilla. `sidearms` must outlive the hooks.
+    LocationHooks(RandoBridge &bridge, ScoutStore *scout, const SidearmShuffle &sidearms);
     LocationHooks(const LocationHooks &) = delete;
     LocationHooks &operator=(const LocationHooks &) = delete;
 

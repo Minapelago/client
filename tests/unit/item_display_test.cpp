@@ -82,7 +82,7 @@ TEST_CASE("item_display: weapons, sidearms and bonestones use their world pickup
     REQUIRE(sheet(choose(mth::kGameName, mth::ap_item_id(0x58))) == "objects/fishingRaftPickup.anb.yc");
 }
 
-TEST_CASE("item_display: progressive weapons, maps and kears draw as the item they stand for", "[mth][item_display]")
+TEST_CASE("item_display: progressive weapons, maps, kears and sidearm unlocks draw as the item they stand for", "[mth][item_display]")
 {
     const auto prog_hammer = choose(mth::kGameName, mth::kProgWeaponBase + 1);
     REQUIRE(sheet(prog_hammer) == "objects/weaponPickups.anb.yc");
@@ -91,6 +91,7 @@ TEST_CASE("item_display: progressive weapons, maps and kears draw as the item th
     REQUIRE(sheet(choose(mth::kGameName, mth::kMapItem)) == "objects/mapPickup.anb.yc");
     REQUIRE(sheet(choose(mth::kGameName, mth::kKearBlockItemBase + 4)) == "objects/key.anb.yc");
     REQUIRE(sheet(choose(mth::kGameName, mth::kAreaKearLockItemBase + 1)) == "objects/key.anb.yc");
+    REQUIRE(sheet(choose(mth::kGameName, 7001)) == "objects/throwingKnifePickup.anb.yc"); // Gyro Dagger Unlock
 }
 
 TEST_CASE("item_display: an item with no sprite of its own draws as the AP logo", "[mth][item_display]")
