@@ -389,7 +389,7 @@ int on_shop_stock(int loc_idx)
 
 // ShopItem::Refresh. The suppressed vanilla grant is what normally zeroes a slot's stock, so stock is replayed from AP state: a slot sells out only when every
 // level is checked (#48). ShopMenu::SetupBoxes already advanced the active variant (ShopItem+0xf8) past bought levels, so advancing it again would skip a level
-// per buy (#94). A slot with no AP-location levels is untouched.
+// per buy (#94). A slot with no AP-location levels keeps its stock, unless it sells a locked sidearm.
 void on_shop_item_refresh(void *shop_item)
 {
     void *def = pal::at<void *>(shop_item, mth::layout::kShopItemDefOff);

@@ -57,9 +57,10 @@ bool is_ap_denied(int idx)
         return true; // delete AP locations
     case 69:         // SidearmDrop
     case 70:         // SidearmRandom
-    case 71:         // SidearmFavorite
     case 72:         // SidearmRoulette
         return true; // reroll the equipped sidearm over an AP-granted one
+    case 71:         // SidearmFavorite
+        return true; // swaps placed sidearms for the favorite inside Pickup::Init, after the sidearm shuffle lock check
     case 126:
         // SaveSlot::Clear reads bit 126 as the custom-game-mode flag and skips the starting-kit
         // seed when it is set, even though ApplyNewFileCheat has no case for the index.

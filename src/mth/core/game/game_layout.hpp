@@ -80,8 +80,9 @@ inline constexpr std::ptrdiff_t kPickupSaveTrackedFlagOff = 0x3ac; // u8; nonzer
 // AP dummy item: itemType 1 (Shop_Exit, dead data) patched to kind 0 with sprite
 // assets borrowed from donor row 40 (kItemType_Treasure_Smallest).
 inline constexpr int kApDummyItemType = 1;
-inline constexpr int kMagicSmallItemType = 37; // kItemType_Magic_Small
 inline constexpr int kDummyAssetDonor = 40;
+
+inline constexpr int kMagicSmallItemType = 37; // kItemType_Magic_Small
 
 // The only two item types that reach Player::AddVialUpgrade, which ORs bits into the durable vial
 // bitfield (#171). HealingVialFirst is the one-time story grant and ORs the whole 3-bit base.
