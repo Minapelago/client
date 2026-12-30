@@ -87,7 +87,7 @@ mod's own runtime log is `~/.local/share/mth-apclient/mthap_*.log`.
 
 Item sprites are PNGs in `packaging/sprites/<game>/`, where `<game>` is the game's name in Archipelago (`Archipelago` holds the general-purpose ones). If the name has a character that Windows forbids in a filename (`< > : " / \ | ? *`), put `_` in its place.
 
-- A sprite is a single 16x16 frame, saved as an 8-bit RGBA PNG. Each pixel is either fully transparent or an opaque color from the game's global palette, which is the `GLOBAL` list in `scripts/gen_sprites.py`.
+- A sprite is a single 16x16 frame, saved as an 8-bit RGBA PNG. Each pixel is either fully transparent or an opaque color from the game's global palette. [`packaging/sprites/palette.gpl`](packaging/sprites/palette.gpl) has those colors, and Aseprite, GIMP, and Krita should be able to load it.
 - Add a line to the `credits.txt` in the same folder: the filename without `.png`, a colon, then the artist as they want to be credited. Get the artist's permission first.
 
 The build converts each PNG to `data/ap/<game>/<name>.anb.yc` and lists the credits in `third_party_notices/sprites/README.md`. It fails if a sprite breaks these rules or has no credit. Adding a sprite does not make an item use it; `src/mth/core/ap/item_display.hpp` picks what each item shows.
