@@ -43,8 +43,8 @@ struct ItemDisplay
 
 // Stand-ins for an item with no sprite of its own: another game's item, or one of ours that vanilla never shows as a pickup. The AP sheets ship in the
 // mod's data folder; the vanilla parcel covers an install that lacks them, because loading a missing sheet takes the game down.
-inline constexpr ItemDisplay kApItemDisplay{"ap/apItem.anb.yc", "idle"};
-inline constexpr ItemDisplay kApProgressionDisplay{"ap/apItemProgression.anb.yc", "idle"};
+inline constexpr ItemDisplay kApItemDisplay{"ap/Archipelago/apItem.anb.yc", "idle"};
+inline constexpr ItemDisplay kApProgressionDisplay{"ap/Archipelago/apItemProgression.anb.yc", "idle"};
 inline constexpr ItemDisplay kFallbackDisplay{"objects/trinketPickup.anb.yc", "idle"};
 // One of our traps looks like a bonestone pickup with its shadow colour slightly off, so it passes at a glance. The palette ships with the AP sheets.
 inline constexpr ItemDisplay kTrapDisplay{"objects/bonestonePickup.anb.yc", "idle", "ap/bonestoneTrap.pal.yc"};

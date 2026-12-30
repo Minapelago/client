@@ -5,7 +5,7 @@ conventions the project follows.
 
 ## Prerequisites
 
-- CMake >= 3.25, Ninja, and a C++23 compiler (the presets use `clang`/`clang++` (`clang-cl` / `clang++-cl` on Windows)).
+- CMake >= 3.25, Ninja, Python 3, and a C++23 compiler (the presets use `clang`/`clang++` (`clang-cl` / `clang++-cl` on Windows)).
 - Dependencies are pulled automatically:
   - **vcpkg**: the only git submodule (`external/vcpkg`). It bootstraps itself on first
     configure and provides nlohmann-json and the networking deps (asio, OpenSSL, zlib). The
@@ -82,6 +82,15 @@ directory at `~/.local/share/Yacht Club Games/Mina the Hollower/mods/apclient/` 
 path, not the install dir). Launch via Steam with the `-mod -mod-allow-code` options. The game loader
 writes `~/.local/share/Yacht Club Games/Mina the Hollower/mod.log` with load diagnostics. The
 mod's own runtime log is `~/.local/share/mth-apclient/mthap_*.log`.
+
+## Adding item sprites
+
+Item sprites are PNGs in `packaging/sprites/<game>/`, where `<game>` is the game's name in Archipelago (`Archipelago` holds the general-purpose ones). If the name has a character that Windows forbids in a filename (`< > : " / \ | ? *`), put `_` in its place.
+
+- A sprite is a single 16x16 frame, saved as an 8-bit RGBA PNG. Each pixel is either fully transparent or an opaque color from the game's global palette, which is the `GLOBAL` list in `scripts/gen_sprites.py`.
+- Add a line to the `credits.txt` in the same folder: the filename without `.png`, a colon, then the artist as they want to be credited. Get the artist's permission first.
+
+The build converts each PNG to `data/ap/<game>/<name>.anb.yc` and lists the credits in `third_party_notices/sprites/README.md`. It fails if a sprite breaks these rules or has no credit. Adding a sprite does not make an item use it; `src/mth/core/ap/item_display.hpp` picks what each item shows.
 
 ## Reading a crash report
 

@@ -131,17 +131,25 @@ add_custom_command(
     DEPENDS "${minamodapi_SOURCE_DIR}/examples/data/debugdraw.font.yc"
     VERBATIM
     COMMENT "Staging mods/apclient/data/debugdraw.font.yc")
-# Sprite sheets and palettes for AP items. The PNGs beside them are the source art and are not staged.
-set(_mthap_sprites "")
-foreach(_file apItem.anb.yc apItemProgression.anb.yc bonestoneTrap.pal.yc)
-    add_custom_command(
-        OUTPUT "${_mthap_dropin}/data/ap/${_file}"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_SOURCE_DIR}/packaging/sprites/${_file}" "${_mthap_dropin}/data/ap/${_file}"
-        DEPENDS "${CMAKE_SOURCE_DIR}/packaging/sprites/${_file}"
-        VERBATIM
-        COMMENT "Staging mods/apclient/data/ap/${_file}")
-    list(APPEND _mthap_sprites "${_mthap_dropin}/data/ap/${_file}")
+# Item sprites, one folder per game: PNGs converted to the game's sheet format, a palette and the artists' credits. scripts/gen_sprites.py names the
+# outputs, so the list here has to match it.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(_mthap_sprite_dir "${CMAKE_SOURCE_DIR}/packaging/sprites")
+file(GLOB_RECURSE _mthap_sprite_sources RELATIVE "${_mthap_sprite_dir}" CONFIGURE_DEPENDS "${_mthap_sprite_dir}/*.png" "${_mthap_sprite_dir}/credits.txt")
+set(_mthap_sprites "${_mthap_dropin}/data/ap/bonestoneTrap.pal.yc" "${_mthap_dropin}/third_party_notices/sprites/README.md")
+set(_mthap_sprite_deps "${CMAKE_SOURCE_DIR}/scripts/gen_sprites.py")
+foreach(_file IN LISTS _mthap_sprite_sources)
+    list(APPEND _mthap_sprite_deps "${_mthap_sprite_dir}/${_file}")
+    if(_file MATCHES "^(.*)\\.png$")
+        list(APPEND _mthap_sprites "${_mthap_dropin}/data/ap/${CMAKE_MATCH_1}.anb.yc")
+    endif()
 endforeach()
+add_custom_command(
+    OUTPUT ${_mthap_sprites}
+    COMMAND "${Python3_EXECUTABLE}" -I "${CMAKE_SOURCE_DIR}/scripts/gen_sprites.py" "${_mthap_sprite_dir}" "${_mthap_dropin}"
+    DEPENDS ${_mthap_sprite_deps}
+    VERBATIM
+    COMMENT "Converting item sprites")
 
 # mod.pdb ships beside mod.dll so the crash handler's SymFromAddr resolves frames. MSVC-like frontends only; the MinGW build emits DWARF.
 set(_mthap_pdb "")
